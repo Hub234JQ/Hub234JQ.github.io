@@ -124,11 +124,18 @@ python publish.py "Short description of the change"
 ## 6. The interactive demos (`demos/`)
 `demos/mustergo/` and `demos/sgen/` are production builds of the real team front ends, with a
 "demo mode" layer that answers every API call from **recorded responses** (a local run of the real
-backend with fictional seed data). No server, database or keys. Writes "succeed" but aren't saved.
+backend with fictional seed data). No server, database or keys.
+
+- `mockApi.js` overrides `window.fetch` and replays `recorded.json`.
+- `state.js` makes writes show up on screen by editing the in-memory recordings: MusterGo check-ins, undo,
+  resets, resolving/logging issues, announcements; SGEN posts, likes, comments, event interest, joining.
+  Nothing is saved — a reload starts from the recorded data (SGEN keeps joins for the tab in `sessionStorage`).
+- `guide.js` (same file in both) adds the "Demo · Open guide" pill and a "try this" panel that opens on the
+  first visit (localStorage keys `mg_demo_guide_seen` / `sgen_demo_guide_seen`). Steps are set in `mockApi.js`.
 
 To rebuild one (only needed if the app's front end changes):
 1. Clone the app repo (MusterGo: `Croptics/VJMDynamics-NYP-x-SCCCI-`, SGEN: `Generic-Inc/SGEN`).
-2. Copy `demo-src/<app>/mockApi.js` (+ `recorded.json`, and for SGEN `fakeSocket.js` + `vite.demo.config.js`) into the front end's `src/demo/`.
+2. Copy `demo-src/<app>/` files (`mockApi.js`, `state.js`, `guide.js`, `recorded.json`, and for SGEN `fakeSocket.js` + `vite.demo.config.js`) into the front end's `src/demo/`.
    Import `./demo/mockApi.js` first in `main.jsx` and give `<BrowserRouter>` `basename={import.meta.env.BASE_URL.replace(/\/$/, "")}`
    (`demo-src/sgen/patch_sgen.py` shows the exact patches, incl. fixing hard-coded `window.location.href = "/…"`).
 3. Build with the base path, e.g. `npx vite build --base /demos/mustergo/ --outDir dist-demo`
