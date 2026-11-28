@@ -306,12 +306,12 @@ const PROJECTS = [
       "Built the full site in HTML and CSS, with shared navigation and a shared footer.",
       "Added hover animations throughout the product pages."
     ],
-    note: "An unofficial fan project for learning, not affiliated with HoYoverse. It's due for a redesign.",
+    note: "An unofficial fan project for learning, not affiliated with HoYoverse. In 2026 I rebuilt the layout with flexbox and grid so it works on phones; the content is still the 2022 original.",
     gallery: [
       { src: "images/projects/honkai-store/01.jpg", caption: "Home page with featured in-game items" },
-      { src: "images/projects/honkai-store/02.jpg", caption: "Products page with animated banner" },
+      { src: "images/projects/honkai-store/02.jpg", caption: "Products page: item cards with quantity pickers" },
       { src: "images/projects/honkai-store/03.jpg", caption: "About us page" },
-      { src: "images/projects/honkai-store/04.jpg", caption: "Contact page" },
+      { src: "images/projects/honkai-store/04.jpg", caption: "Contact page with map and office photos" },
       { src: "images/projects/honkai-store/05.jpg", caption: "Hand-written CSS with hover animations" }
     ]
   },
