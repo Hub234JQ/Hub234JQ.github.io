@@ -30,6 +30,7 @@ Live site: **https://hub234jq.github.io** (GitHub Pages, repo `Hub234JQ/Hub234JQ
 | `demos/mustergo/`, `demos/sgen/` | Built, front-end-only demos of two team projects (see §6) | ✅ |
 | `README.md` | This file (also published, so the GitHub repo explains itself) | ✅ |
 | `publish.py` | One-step publish script (see §3) | ❌ |
+| `optimize_images.py` | Makes `name.webp` + `name-sm.webp` copies of every image (run automatically by `publish.py`) | ❌ |
 | `publish/` | Git clone of the live repo; `publish.py` fills it. **Don't edit by hand.** | (is the repo) |
 | `demo-src/` | Source for rebuilding the demos (mock API layers, recorded data, tools) | ❌ |
 | `COPY.md` | Rewritten text for the old Wix site | ❌ |
@@ -91,7 +92,9 @@ Hero, About, Experience timeline, toolkit, certifications, the short award list 
   (← → / Esc keys, focus returns to the clicked photo). Used by project, volunteer and achievements pages.
 
 ### Images
-Resize before adding (long edge ≤ 1600 px, JPEG quality ~80) to keep the site fast.
+Add **.jpg/.png** files only (long edge ≤ 1600 px). Pages actually load WebP copies (`name.webp`, `name-sm.webp`)
+that `optimize_images.py` generates — `publish.py` runs it for you; for a local preview run `python optimize_images.py` first.
+Never edit the `.webp` files by hand.
 
 ## 3. Publishing (always do this after a change)
 
