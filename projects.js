@@ -191,7 +191,12 @@ const PROJECTS = [
       "Designed and built the app in Flutter, my first mobile project.",
       "Built the GPA calculation, weighted by module credits."
     ],
-    gallery: []
+    gallery: [
+      { src: "images/projects/gpa-calculator/01.jpg", caption: "Adding a course: module name, grade and credit units" },
+      { src: "images/projects/gpa-calculator/02.jpg", caption: "Course list with the credit-weighted total GPA" },
+      { src: "images/projects/gpa-calculator/03.jpg", caption: "Editing a course updates the GPA instantly" },
+      { src: "images/projects/gpa-calculator/04.jpg", caption: "Each course card can be saved, edited or deleted" }
+    ]
   },
   {
     id: "earsound",
