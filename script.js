@@ -32,7 +32,7 @@ function galleryHTML(items, title, word = 'photo') {
     <div class="masonry" tabindex="0" aria-label="${esc(title)} gallery, scroll sideways">${items.map((it, n) => `
       <figure class="masonry__item">
         <button type="button" class="masonry__btn" data-lb="${n}" aria-label="Open ${word} ${n + 1}${it.caption ? ': ' + esc(it.caption) : ''}">
-          <img src="${it.src}" alt="${esc(it.caption || `${title} ${word} ${n + 1}`)}" loading="lazy" />
+          <img src="${it.src}" alt="${esc(it.caption || `${title} ${word} ${n + 1}`)}" loading="${n < 3 ? 'eager' : 'lazy'}" decoding="async" />
         </button>
         ${it.caption ? `<figcaption>${esc(it.caption)}</figcaption>` : ''}
       </figure>`).join('')}</div></section>
@@ -60,7 +60,10 @@ function mountLightbox(items, title) {
     prevB && prevB.addEventListener('click', () => by(-1));
     nextB && nextB.addEventListener('click', () => by(1));
     strip.addEventListener('scroll', update, { passive: true });
-    $$('img', strip).forEach((im) => im.addEventListener('load', update));
+    $$('img', strip).forEach((im) => {
+      const done = () => { im.parentElement.classList.add('is-loaded'); update(); };
+      if (im.complete && im.naturalWidth) done(); else im.addEventListener('load', done);
+    });
     window.addEventListener('resize', update);
     update();
   }

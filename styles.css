@@ -140,6 +140,16 @@ strong { color: #fff; font-weight: 600; }
 .project--feature .project__media { flex: 1.2; aspect-ratio: auto; min-height: 300px; }
 .project--feature .project__body { flex: 1; justify-content: center; padding: 2.2rem; }
 .project--feature h3 { font-size: 1.7rem; }
+/* Wide screens: 3 columns so the 9 regular cards fill 3 full rows (no lonely last card). */
+@media (min-width: 1100px) {
+  .projects { grid-template-columns: repeat(3, 1fr); }
+  .project--feature { grid-column: 1 / -1; }
+  .project:not(.project--feature) .project__body { padding: 1.3rem 1.4rem 1.5rem; }
+}
+.hero__demos { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; margin: -1rem 0 1.8rem; font-size: .92rem; color: var(--muted); }
+.hero__demos a { color: var(--accent-2); font-weight: 600; }
+.hero__demos a:hover { text-decoration: underline; }
+.hero__demos .play { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: rgba(34, 211, 238, .15); color: var(--accent-2); font-size: .7rem; }
 .project.is-hidden { display: none; }
 .badge { font: 500 .68rem var(--font-mono); text-transform: uppercase; letter-spacing: .06em; padding: .2rem .5rem; border-radius: 6px; background: rgba(255, 255, 255, .07); color: var(--muted); vertical-align: middle; margin-left: .3rem; }
 
@@ -241,6 +251,10 @@ blockquote { margin: 0; padding: 1.4rem 1.6rem; border-left: 3px solid var(--acc
 .masonry__btn { display: block; padding: 0; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--surface-2); cursor: zoom-in; height: var(--h); min-width: calc(var(--h) * .55); }
 .masonry__btn img { height: 100%; width: auto; max-width: min(78vw, calc(var(--h) * 2.2)); object-fit: cover; transition: transform .4s; }
 .masonry__btn:hover img { transform: scale(1.03); }
+.masonry__btn { background: linear-gradient(100deg, var(--surface-2) 40%, #262b47 50%, var(--surface-2) 60%) 0 0 / 300% 100%; animation: shimmer 1.4s linear infinite; }
+@keyframes shimmer { to { background-position: -150% 0; } }
+.masonry__btn.is-loaded { animation: none; background: var(--surface-2); }
+@media (prefers-reduced-motion: reduce) { .masonry__btn { animation: none; } }
 .masonry__item figcaption { font-size: .85rem; color: var(--muted); padding: .5rem .2rem 0; min-width: 12rem; }
 @media (max-width: 720px) {
   .masonry { --h: 220px; }
