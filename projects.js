@@ -240,7 +240,7 @@ const PROJECTS = [
     colors: ["#0284c7", "#38bdf8"],
     summary: "A 28-screen interactive prototype that guides users through common Windows 11 fixes, with tips drawn from my own troubleshooting.",
     stack: ["Adobe XD", "Prototyping", "UX Design"],
-    links: [],
+    links: [{ label: "Watch the walkthrough", url: "https://www.youtube.com/watch?v=dpcMFYIhD8I" }],
     stats: [
       { value: "28", label: "Screens" },
       { value: "4", label: "Tutorials" },
@@ -254,7 +254,10 @@ const PROJECTS = [
       "Built an animated 5-screen splash sequence and a consistent blue design system."
     ],
     gallery: [
-      { src: "images/projects/win11-app/01.jpg", caption: "Colour scheme for the prototype" }
+      { src: "images/projects/win11-app/01.jpg", caption: "Home screen with tutorials and tips" },
+      { src: "images/projects/win11-app/02.jpg", caption: "Software guide: Glary Utilities" },
+      { src: "images/projects/win11-app/03.jpg", caption: "Settings and profile screen" },
+      { src: "images/projects/win11-app/04.jpg", caption: "Colour scheme for the prototype" }
     ]
   },
   {
