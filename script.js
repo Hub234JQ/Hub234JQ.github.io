@@ -92,6 +92,14 @@ function mountLightbox(items, title) {
   $('.lightbox__prev', lb).addEventListener('click', () => show(cur - 1));
   $('.lightbox__next', lb).addEventListener('click', () => show(cur + 1));
   lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+  // Keep keyboard focus inside the viewer while it's open (Tab / Shift+Tab cycle its buttons).
+  lb.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab') return;
+    const f = $$('button', lb);
+    const i = f.indexOf(document.activeElement);
+    e.preventDefault();
+    f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+  });
   document.addEventListener('keydown', (e) => {
     if (lb.hidden) return;
     if (e.key === 'Escape') close();
@@ -313,6 +321,14 @@ if (toggle && links) {
       toggle.setAttribute('aria-expanded', 'false');
     }
   });
+  // Esc closes the mobile menu and returns focus to the menu button.
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && links.classList.contains('is-open')) {
+      links.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.focus();
+    }
+  });
 }
 
 // ---------- Reveal on scroll ----------
@@ -351,6 +367,23 @@ chips.forEach((chip) => {
       p.classList.toggle('is-hidden', !show);
       if (show) p.classList.add('is-visible');
     });
+  });
+});
+
+// ---------- Copy email ----------
+$$('.js-copy').forEach((btn) => {
+  btn.addEventListener('click', async () => {
+    const text = btn.dataset.copy;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select();
+      document.execCommand('copy'); t.remove();
+    }
+    const old = btn.textContent;
+    btn.textContent = 'Copied ✓'; btn.classList.add('is-done');
+    const status = $('#copy-status'); if (status) status.textContent = 'Email address copied to clipboard';
+    setTimeout(() => { btn.textContent = old; btn.classList.remove('is-done'); }, 2000);
   });
 });
 
