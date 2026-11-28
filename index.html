@@ -19,16 +19,18 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261128234903" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="styles.css?v=20261129003622" />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="nav" id="nav">
     <div class="container nav__inner">
-      <a href="#top" class="nav__brand" aria-label="Kok Jun Qi, home">
-        <span class="nav__logo">JQ</span>
+      <a href="#top" class="nav__brand" aria-label="Kok Jun Qi — home">
+        <span class="nav__logo" aria-hidden="true">JQ</span>
         <span>Kok Jun Qi</span>
       </a>
       <button class="nav__toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
@@ -75,7 +77,7 @@
         </div>
         <div class="hero__card reveal">
           <div class="photo" data-fallback="JQ">
-            <img src="images/profile.jpg" alt="Portrait of Kok Jun Qi" onerror="this.parentElement.classList.add('is-empty');this.remove()" />
+            <img src="images/profile-sm.webp" srcset="images/profile-sm.webp 720w, images/profile.webp 800w" sizes="(max-width: 960px) 360px, 400px" width="800" height="1000" fetchpriority="high" alt="Portrait of Kok Jun Qi" onerror="this.parentElement.classList.add('is-empty');this.remove()" />
           </div>
           <dl class="stats">
             <div><dt>3 yrs</dt><dd>IT at ITE</dd></div>
@@ -256,8 +258,8 @@
     </div>
   </footer>
 
-  <script src="projects.js?v=20261128234903"></script>
-  <script src="volunteer.js?v=20261128234903"></script>
-  <script src="script.js?v=20261128234903"></script>
+  <script src="projects.js?v=20261129003622" defer></script>
+  <script src="volunteer.js?v=20261129003622" defer></script>
+  <script src="script.js?v=20261129003622" defer></script>
 </body>
 </html>
