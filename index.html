@@ -13,6 +13,8 @@
   <meta name="theme-color" content="#0a0b12" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Kok Jun Qi" />
+  <meta property="og:url" content="https://hub234jq.github.io/" />
+  <link rel="canonical" href="https://hub234jq.github.io/" />
   <meta property="og:image" content="https://hub234jq.github.io/images/og.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -22,7 +24,8 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="styles.css?v=20261129003910" />
+  <link rel="stylesheet" href="styles.css?v=20261129004711" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kok Jun Qi", "url": "https://hub234jq.github.io/", "image": "https://hub234jq.github.io/images/og.jpg", "jobTitle": "Applied AI & Analytics student", "description": "Applied AI & Analytics student at Nanyang Polytechnic and aspiring game developer based in Singapore.", "address": {"@type": "PostalAddress", "addressCountry": "SG"}, "alumniOf": [{"@type": "EducationalOrganization", "name": "Nanyang Polytechnic"}, {"@type": "EducationalOrganization", "name": "ITE College Central"}], "knowsAbout": ["Python", "JavaScript", "React", "Node.js", "PostgreSQL", "Data analytics", "Power BI", "UI/UX design", "Game development"], "sameAs": ["https://github.com/Hub234JQ", "https://www.linkedin.com/in/jun-qi-kok-928b70263/"]}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -238,14 +241,21 @@
           <p class="kicker">05 / Contact</p>
           <h2>Let's build something together.</h2>
           <p class="lead">Open to internships, collaborations and game jams. Drop me a message. I usually reply within a couple of days.</p>
-          <a class="contact__mail" href="mailto:kokjunqi@gmail.com">kokjunqi@gmail.com</a>
+          <div class="contact__row">
+            <a class="contact__mail" href="mailto:kokjunqi@gmail.com">kokjunqi@gmail.com</a>
+            <button type="button" class="btn btn--ghost btn--small js-copy" data-copy="kokjunqi@gmail.com">Copy email</button>
+          </div>
+          <p class="contact__links">Also on
+            <a href="https://www.linkedin.com/in/jun-qi-kok-928b70263/" target="_blank" rel="noopener">LinkedIn</a> ·
+            <a href="https://github.com/Hub234JQ" target="_blank" rel="noopener">GitHub</a></p>
+          <p class="sr-only" aria-live="polite" id="copy-status"></p>
         </div>
         <form class="form" id="contact-form">
           <label>Name<input name="name" required autocomplete="name" /></label>
           <label>Email<input name="email" type="email" required autocomplete="email" /></label>
           <label>Message<textarea name="message" rows="5" required></textarea></label>
           <button type="submit" class="btn">Send message</button>
-          <p class="form__note">Opens your email app with the message filled in.</p>
+          <p class="form__note">Opens your email app with the message filled in. No email app? Use "Copy email" instead.</p>
         </form>
       </div>
     </section>
@@ -258,8 +268,8 @@
     </div>
   </footer>
 
-  <script src="projects.js?v=20261129003910" defer></script>
-  <script src="volunteer.js?v=20261129003910" defer></script>
-  <script src="script.js?v=20261129003910" defer></script>
+  <script src="projects.js?v=20261129004711" defer></script>
+  <script src="volunteer.js?v=20261129004711" defer></script>
+  <script src="script.js?v=20261129004711" defer></script>
 </body>
 </html>

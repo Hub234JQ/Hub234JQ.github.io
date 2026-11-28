@@ -305,8 +305,11 @@ const PROJECTS = [
     ],
     note: "An unofficial fan project for learning, not affiliated with HoYoverse. It's due for a redesign.",
     gallery: [
-      { src: "images/projects/honkai-store/01.jpg", caption: "Hand-written CSS with hover animations" },
-      { src: "images/projects/honkai-store/02.jpg", caption: "Shared navigation markup" }
+      { src: "images/projects/honkai-store/01.jpg", caption: "Home page with featured in-game items" },
+      { src: "images/projects/honkai-store/02.jpg", caption: "Products page with animated banner" },
+      { src: "images/projects/honkai-store/03.jpg", caption: "About us page" },
+      { src: "images/projects/honkai-store/04.jpg", caption: "Contact page" },
+      { src: "images/projects/honkai-store/05.jpg", caption: "Hand-written CSS with hover animations" }
     ]
   },
   {
