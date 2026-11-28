@@ -21,7 +21,8 @@ Live site: **https://hub234jq.github.io** (GitHub Pages, repo `Hub234JQ/Hub234JQ
 | `favicon.svg`, `images/og.jpg` | Browser-tab icon and the 1200×630 link-preview image (LinkedIn/WhatsApp) | ✅ |
 | `sitemap.xml`, `robots.txt` | For search engines — **add new detail-page URLs to `sitemap.xml`** | ✅ |
 | `404.html` | Not-found page; also redirects deep links inside `/demos/*` back into the demo app | ✅ |
-| `styles.css` | All styling (dark theme, CSS variables at the top) | ✅ |
+| `styles.css` | All styling (dark + light themes, CSS variables at the top) | ✅ |
+| `theme.js` | Light/dark toggle (loaded in `<head>`; saves choice in localStorage `jq_theme`; `?theme=light` works too) | ✅ |
 | `script.js` | All behaviour: renders cards & detail pages from the data files, nav, filters, lightbox, contact form | ✅ |
 | `projects.js` | **Project content** (array `PROJECTS`) | ✅ |
 | `volunteer.js` | **Volunteering content** (array `VOLUNTEER`) | ✅ |
@@ -116,7 +117,9 @@ python publish.py "Short description of the change"
 - Team projects (MusterGo, SGEN, ShopSphere) credit the team; only claim the owner's own part.
 
 ## 5. Design notes
-- Dark theme; tokens in `:root` at the top of `styles.css` (`--accent` purple, `--accent-2` cyan).
+- Dark theme by default; tokens in `:root` at the top of `styles.css` (`--accent` purple, `--accent-2` cyan).
+  The light theme overrides the same tokens under `[data-theme="light"]` (bottom of `styles.css`) — use the tokens
+  (`--text`, `--text-2`, `--muted`, `--surface`…) rather than hard-coded colours so both themes keep working.
 - Fonts: Space Grotesk (headings), Inter (body), JetBrains Mono (labels) via Google Fonts.
 - Elements with class `reveal` fade in on scroll (IntersectionObserver in `script.js`).
 - Responsive breakpoints at 960 px and 720 px.
