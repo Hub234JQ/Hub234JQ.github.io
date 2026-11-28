@@ -4,13 +4,20 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ARROW = '→';
 
-// Image with gradient fallback (used for covers & gallery)
-function media(p, cls = 'project__media', src = `images/projects/${p.id}.jpg`, alt = `${p.title} screenshot`) {
+// Data files reference the original .jpg/.png; the site serves WebP copies made by optimize_images.py:
+// name.webp (full size) and name-sm.webp (max 720px wide).
+const webp = (src, small) => src.replace(/\.(jpe?g|png)$/i, small ? '-sm.webp' : '.webp');
+const srcset = (src) => `${webp(src, true)} 720w, ${webp(src)} 1280w`;
+
+// Image with gradient fallback (used for covers & cards). opts: { eager, sizes }
+function media(p, cls = 'project__media', src = `images/projects/${p.id}.jpg`, alt = `${p.title} screenshot`, opts = {}) {
   const [h1, h2] = p.colors || [];
+  const load = opts.eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
   return `<div class="${cls}" data-fallback="${esc(p.title.split(' ')[0])}" style="--h1:${h1};--h2:${h2}">
-    <img src="${src}" alt="${esc(alt)}" loading="lazy" onerror="this.parentElement.classList.add('is-empty');this.remove()" />
+    <img src="${webp(src, true)}" srcset="${srcset(src)}" sizes="${opts.sizes || '(max-width: 720px) 92vw, 560px'}" alt="${esc(alt)}" ${load} decoding="async" onerror="this.parentElement.classList.add('is-empty');this.remove()" />
   </div>`;
 }
+const COVER = { eager: true, sizes: '(max-width: 1200px) 100vw, 1160px' };
 const tags = (list = [], max = 99) => `<ul class="tags">${list.slice(0, max).map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`;
 const badge = (p) => (p.badge ? ` <span class="badge">${esc(p.badge)}</span>` : '');
 const detailUrl = (p) => `project.html?id=${encodeURIComponent(p.id)}`;
@@ -32,7 +39,7 @@ function galleryHTML(items, title, word = 'photo') {
     <div class="masonry" tabindex="0" aria-label="${esc(title)} gallery, scroll sideways">${items.map((it, n) => `
       <figure class="masonry__item">
         <button type="button" class="masonry__btn" data-lb="${n}" aria-label="Open ${word} ${n + 1}${it.caption ? ': ' + esc(it.caption) : ''}">
-          <img src="${it.src}" alt="${esc(it.caption || `${title} ${word} ${n + 1}`)}" loading="${n < 3 ? 'eager' : 'lazy'}" decoding="async" />
+          <img src="${webp(it.src, true)}" srcset="${webp(it.src, true)} 720w, ${webp(it.src)} 1600w" sizes="(max-width: 720px) 78vw, 660px" alt="${esc(it.caption || `${title} ${word} ${n + 1}`)}" loading="${n < 3 ? 'eager' : 'lazy'}" decoding="async" />
         </button>
         ${it.caption ? `<figcaption>${esc(it.caption)}</figcaption>` : ''}
       </figure>`).join('')}</div></section>
@@ -74,7 +81,7 @@ function mountLightbox(items, title) {
   const show = (n) => {
     cur = (n + items.length) % items.length;
     const it = items[cur];
-    lbImg.src = it.src;
+    lbImg.src = webp(it.src);
     lbImg.alt = it.caption || `${title} ${cur + 1}`;
     lbCap.textContent = `${it.caption ? it.caption + ' · ' : ''}${cur + 1} / ${items.length}`;
   };
@@ -146,7 +153,7 @@ if (detail && typeof PROJECTS !== 'undefined') {
       </section>
 
       <div class="container">
-        ${media(p, 'd-cover reveal')}
+        ${media(p, 'd-cover', undefined, undefined, COVER)}
 
         <div class="d-grid">
           <aside class="d-facts reveal">
@@ -219,7 +226,7 @@ if (volDetail && typeof VOLUNTEER !== 'undefined') {
         </div>
       </section>
       <div class="container">
-        ${media(v, 'd-cover reveal', `images/volunteer/${v.id}.jpg`, `${v.title} photo`)}
+        ${media(v, 'd-cover', `images/volunteer/${v.id}.jpg`, `${v.title} photo`, COVER)}
         <div class="d-grid">
           <aside class="d-facts reveal">
             <dl>
@@ -261,7 +268,7 @@ if (achDetail && typeof ACHIEVEMENTS !== 'undefined') {
       </div>
     </section>
     <div class="container">
-      ${media({ title: 'Achievements', colors: ['#f59e0b', '#8b7bff'] }, 'd-cover reveal', 'images/achievements.jpg', 'Award certificates')}
+      ${media({ title: 'Achievements', colors: ['#f59e0b', '#8b7bff'] }, 'd-cover', 'images/achievements.jpg', 'Award certificates', COVER)}
       <div class="d-grid">
         <aside class="d-facts reveal">
           <dl>
