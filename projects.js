@@ -80,7 +80,13 @@ const PROJECTS = [
       "<strong>Client lead:</strong> I wrote the requirements and design spec and the team risk register, and I keep the AI-use declaration up to date."
     ],
     learned: "Data work is mostly about trust. A dashboard is only useful if staff can believe its numbers, so I made every number traceable back to the database and every failure visible.",
-    gallery: []
+    gallery: [
+      { src: "images/projects/shopsphere/01.jpg", caption: "Weekly win-back list: approve offers within the country's budget" },
+      { src: "images/projects/shopsphere/02.jpg", caption: "Customer lookup for service agents, with a red/green offer card" },
+      { src: "images/projects/shopsphere/03.jpg", caption: "Marketing & operations overview by country" },
+      { src: "images/projects/shopsphere/04.jpg", caption: "Data health: source freshness and pipeline status" },
+      { src: "images/projects/shopsphere/05.jpg", caption: "Getting started guide for each staff role" }
+    ]
   },
   {
     id: "sgen",
@@ -311,7 +317,8 @@ const PROJECTS = [
     links: [
       { label: "Speaker commercial", url: "https://youtube.com/shorts/iszwpKTbllY" },
       { label: "Laptop vs PC vs mobile", url: "https://youtube.com/shorts/8YQ3ndTywQ8" },
-      { label: "Skateboard reframe", url: "https://youtube.com/shorts/SBcfgFshKmg" }
+      { label: "Skateboard reframe", url: "https://youtube.com/shorts/SBcfgFshKmg" },
+      { label: "Kickboxing short", url: "https://youtube.com/shorts/MmBxytuRvEs" }
     ],
     problem: "In my Digital Media modules, I learned to plan, shoot and edit short promotional content.",
     solution: "A set of short-form videos and promos, shot on my phone and laptop and edited with Adobe tools.",
@@ -319,6 +326,11 @@ const PROJECTS = [
       "Shot and edited a promo video for my own gaming laptop, plus a speaker commercial.",
       "Made a Lightroom slideshow of Chinatown and short-form edits using auto-reframe and pan-and-zoom."
     ],
-    gallery: []
+    gallery: [
+      { src: "images/projects/media/01.jpg", caption: "Speaker commercial" },
+      { src: "images/projects/media/02.jpg", caption: "Laptop vs PC vs mobile comparison" },
+      { src: "images/projects/media/03.jpg", caption: "Skateboard edit with auto-reframe" },
+      { src: "images/projects/media/04.jpg", caption: "Kickboxing short" }
+    ]
   }
 ];
