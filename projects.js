@@ -299,7 +299,7 @@ const PROJECTS = [
     colors: ["#f59e0b", "#ef4444"],
     summary: "My first web project: a fan-made in-game item store inspired by Honkai Impact 3rd.",
     stack: ["HTML", "CSS", "Adobe Dreamweaver"],
-    links: [{ label: "Visit site", url: "https://hub234jq.github.io/Honkai-Impact-3rd-by-JQ/products.html" }],
+    links: [{ label: "Visit site", url: "https://hub234jq.github.io/Honkai-Impact-3rd-by-JQ/" }, { label: "Original 2022 version", url: "https://hub234jq.github.io/Honkai-Impact-3rd-by-JQ/original-2022/" }],
     problem: "My first web module: build a multi-page website from scratch. I chose a game I loved so I could be as creative as I wanted.",
     solution: "A store for in-game materials and characters, with plenty of hover animation, built in Dreamweaver using HTML and external CSS.",
     contributions: [
