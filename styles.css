@@ -473,3 +473,27 @@ a.link { display: inline-block; padding: .7rem 0; margin: -.7rem 0; }
 .d-preview__stage:fullscreen .d-preview__exit, .d-preview__stage.is-full .d-preview__exit { display: inline-flex; }
 body.preview-locked { overflow: hidden; }
 @media (max-width: 720px) { .d-preview__full { order: -1; } .d-preview__stage:fullscreen, .d-preview__stage.is-full { padding: 0; } .d-preview__stage:fullscreen .d-preview__frame, .d-preview__stage.is-full .d-preview__frame { border-radius: 0; border: 0; } }
+
+/* ---------- Preview pop-up (near full screen) ---------- */
+.pm { position: fixed; inset: 0; z-index: 250; display: flex; padding: 2vh 2vw; background: rgba(5, 6, 12, .72); backdrop-filter: blur(4px); animation: pm-in .2s ease; }
+@keyframes pm-in { from { opacity: 0; } }
+.pm__panel { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .7rem; padding: .9rem 1rem 1rem; border: 1px solid var(--border); border-radius: 20px; background: var(--bg-alt); box-shadow: 0 40px 100px -30px rgba(0, 0, 0, .8); }
+.pm__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; }
+.pm__title b { display: block; font-family: var(--font-display); font-size: 1.15rem; }
+.pm__title span { font: .75rem var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--kicker, var(--accent-2)); }
+.pm__tools { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.pm__close { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border); background: var(--chip); color: var(--text); font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.pm__close:hover { border-color: var(--accent); }
+.pm__stage { flex: 1; min-height: 0; padding: .7rem; }
+.pm__stage .d-preview__frame { max-width: none; height: 100%; display: flex; flex-direction: column; }
+.pm__stage.is-phone .d-preview__frame { max-width: 400px; }
+.pm__stage .d-preview__screen { flex: 1; height: auto; }
+.pm__hint { margin: 0; font-size: .8rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 720px) {
+  .pm { padding: 0; }
+  .pm__panel { border-radius: 0; padding: .6rem; gap: .5rem; }
+  .pm__title span, .pm__hint { display: none; }
+  .pm__tools .seg[aria-label="Screen size"] { display: none; }
+  .pm__stage { padding: 0; border: 0; background: none; }
+  .pm__stage .d-preview__frame { max-width: none !important; border-radius: 12px; }
+}

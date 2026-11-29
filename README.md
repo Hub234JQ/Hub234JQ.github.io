@@ -104,6 +104,9 @@ Hero, About, Experience timeline, toolkit, certifications, the short award list 
   `reloadOnResize: true` reloads the iframe on Desktop/Phone switch (MusterGo picks its layout by width).
   **Click-to-load**: no iframe exists until the visitor presses play, so it costs nothing on page load. Only embed sites
   that allow framing (the owner's own `hub234jq.github.io/*` sites and YouTube do; GitHub README pages are not apps).
+- `openPreviewModal(p, ver)` — near-full-screen pop-up with the same preview (tabs, Desktop/Phone, Fullscreen, New tab, Esc to close).
+  Any link with `data-preview="<id>" data-pver="<n>"` opens it on a normal click (Ctrl/middle-click still opens a new tab).
+  Card + detail-page links get these attributes automatically when their URL matches a `preview.versions` entry.
 - Contact form: submits via `mailto:` (no backend), copies the message to the clipboard and explains the fallback.
 - Detail-page containers (`#project-detail` etc.) have a `min-height` so the JS-rendered content doesn't cause layout shift.
 
