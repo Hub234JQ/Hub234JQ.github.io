@@ -66,7 +66,14 @@ Each object in `PROJECTS` drives both the home "Work" card and `project.html?id=
   learned: "…", note: "…",
   gallery: [                       // optional screenshots → grid + full-screen viewer on the detail page
     { src: "images/projects/mustergo/01.jpg", caption: "Admin dashboard" }
-  ]
+  ],
+  preview: {                       // optional: show the live site (or a video) inside the detail page
+    note: "Shown under the preview.",
+    versions: [{ label: "Live site", url: "https://…" }],   // 2+ versions → tabs (e.g. "2026 refresh" / "Original 2022")
+    // phone: true,               // start in the phone-sized frame
+    // video: true,               // YouTube: use https://www.youtube-nocookie.com/embed/<id> as url and the
+    //                            // normal watch/shorts link as `open`; hides the desktop/phone switch
+  }
 }
 ```
 Gallery images live in `images/projects/<id>/01.jpg, 02.jpg …`. Captions describe what the screen shows.
@@ -91,6 +98,17 @@ Hero, About, Experience timeline, toolkit, certifications, the short award list 
 - `media(item, cls, src, alt)` — image with a coloured gradient fallback if the file is missing.
 - `galleryHTML(items, title, word)` + `mountLightbox(items, title)` — **one horizontal, swipeable row** (same-height photos, ‹ › buttons on desktop) and full-screen viewer
   (← → / Esc keys, focus returns to the clicked photo). Used by project, volunteer and achievements pages.
+
+- `previewHTML(p)` + `mountPreview(p)` — "Live preview" panel (browser-style frame, desktop/phone switch, version tabs).
+  **Click-to-load**: no iframe exists until the visitor presses play, so it costs nothing on page load. Only embed sites
+  that allow framing (the owner's own `hub234jq.github.io/*` sites and YouTube do; GitHub README pages are not apps).
+- Contact form: submits via `mailto:` (no backend), copies the message to the clipboard and explains the fallback.
+- Detail-page containers (`#project-detail` etc.) have a `min-height` so the JS-rendered content doesn't cause layout shift.
+
+### Testing (what was used to verify the site)
+Throwaway scripts (not in the repo): puppeteer-core + Edge for a page × size × theme matrix (overflow, broken images,
+console errors, tap-target size), an interaction run (theme toggle, filters, lightbox, previews, menu, form) and a
+demo run (MusterGo / SGEN flows); Lighthouse for performance/a11y/SEO.
 
 ### Images
 Add **.jpg/.png** files only (long edge ≤ 1600 px). Pages actually load WebP copies (`name.webp`, `name-sm.webp`)
