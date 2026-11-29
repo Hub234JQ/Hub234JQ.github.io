@@ -168,7 +168,6 @@ if (detail && typeof PROJECTS !== 'undefined') {
       </section>
 
       <div class="container">
-        ${media(p, 'd-cover', undefined, undefined, COVER)}
 
         <div class="d-grid">
           <aside class="d-facts reveal">
@@ -407,7 +406,6 @@ if (volDetail && typeof VOLUNTEER !== 'undefined') {
         </div>
       </section>
       <div class="container">
-        ${media(v, 'd-cover', `images/volunteer/${v.id}.jpg`, `${v.title} photo`, COVER)}
         <div class="d-grid">
           <aside class="d-facts reveal">
             <dl>
@@ -584,3 +582,82 @@ ${data.get('message')}
     window.location.href = `mailto:kokjunqi@gmail.com?subject=${subject}&body=${body}`;
   });
 }
+
+// ---------- Smooth, modern scrolling ----------
+// Hand-written (no library): inertia for mouse wheels, a progress bar, staggered reveals, hero parallax
+// and a back-to-top button. Trackpads/touch keep their native momentum; everything is off for
+// people who ask for reduced motion.
+(() => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root = document.documentElement;
+
+  // Progress bar + back-to-top (with a ring that fills as you scroll)
+  const bar = document.createElement('div');
+  bar.className = 'scroll-progress'; bar.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(bar);
+  const top = document.createElement('button');
+  top.type = 'button'; top.className = 'to-top'; top.setAttribute('aria-label', 'Back to top');
+  top.innerHTML = '<svg viewBox="0 0 44 44" aria-hidden="true"><circle class="to-top__track" cx="22" cy="22" r="20"/><circle class="to-top__ring" cx="22" cy="22" r="20"/></svg><span aria-hidden="true">↑</span>';
+  document.body.appendChild(top);
+  const ring = top.querySelector('.to-top__ring');
+  const RING = 2 * Math.PI * 20;
+  ring.style.strokeDasharray = RING;
+
+  const hero = $('.hero'), glow = $('.hero .hero__glow'), heroText = $('.hero__text'), heroCard = $('.hero__card');
+  let ticking = false;
+  const paint = () => {
+    ticking = false;
+    const y = window.scrollY, max = Math.max(1, root.scrollHeight - window.innerHeight), p = Math.min(1, y / max);
+    bar.style.transform = `scaleX(${p})`;
+    ring.style.strokeDashoffset = RING * (1 - p);
+    top.classList.toggle('is-shown', y > window.innerHeight * 0.8);
+    if (!reduce && hero && y < window.innerHeight * 1.2) {
+      if (glow) glow.style.transform = `translate3d(0, ${y * 0.25}px, 0)`;
+      if (heroText) { heroText.style.transform = `translate3d(0, ${y * 0.12}px, 0)`; heroText.style.opacity = String(Math.max(0, 1 - y / 700)); }
+      if (heroCard) heroCard.style.translate = `0 ${y * -0.06}px`;
+    }
+  };
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true });
+  window.addEventListener('resize', paint);
+  paint();
+
+  // Inertia for mouse wheels
+  let target = window.scrollY, current = window.scrollY, running = false;
+  const max = () => root.scrollHeight - window.innerHeight;
+  const step = () => {
+    current += (target - current) * 0.12;
+    if (Math.abs(target - current) < 0.6) { current = target; running = false; }
+    window.scrollTo({ top: current, behavior: 'instant' });
+    if (running) requestAnimationFrame(step);
+  };
+  const glideTo = (y) => { target = Math.max(0, Math.min(max(), y)); if (!running) { current = window.scrollY; running = true; requestAnimationFrame(step); } };
+  top.addEventListener('click', () => { if (reduce) window.scrollTo(0, 0); else glideTo(0); });
+  if (!reduce && window.matchMedia('(pointer: fine)').matches) {
+    window.addEventListener('wheel', (e) => {
+      if (e.ctrlKey || e.defaultPrevented || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      const mouseWheel = e.deltaMode !== 0 || Math.abs(e.deltaY) >= 40; // trackpads send small deltas with their own momentum
+      if (!mouseWheel) { running = false; return; }
+      if (document.body.classList.contains('preview-locked') || document.querySelector('.pm, #lightbox:not([hidden])')) return;
+      for (let el = e.target; el && el !== document.body; el = el.parentElement) {
+        if (el.tagName === 'IFRAME') return;
+        const oy = getComputedStyle(el).overflowY;
+        if ((oy === 'auto' || oy === 'scroll') && el.scrollHeight > el.clientHeight + 1) return; // inner scroller handles it
+      }
+      e.preventDefault();
+      if (!running) target = window.scrollY;
+      const d = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaMode === 2 ? e.deltaY * window.innerHeight : e.deltaY;
+      glideTo(target + d);
+    }, { passive: false });
+    // Keyboard, scrollbar drags and anchor jumps stay in charge: resync when we're not animating.
+    window.addEventListener('scroll', () => { if (!running) target = current = window.scrollY; }, { passive: true });
+    window.addEventListener('keydown', () => { running = false; });
+    window.addEventListener('mousedown', () => { running = false; });
+  }
+
+  // Staggered reveals: siblings rise in one after another
+  const groups = new Map();
+  $$('.reveal').forEach((el) => {
+    const parent = el.parentElement; const i = groups.get(parent) || 0; groups.set(parent, i + 1);
+    el.style.setProperty('--d', `${Math.min(i, 6) * 70}ms`);
+  });
+})();
