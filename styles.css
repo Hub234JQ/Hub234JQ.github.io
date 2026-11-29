@@ -451,3 +451,11 @@ blockquote { margin: 0; padding: 1.4rem 1.6rem; border-left: 3px solid var(--acc
 
 /* Reserve space for JS-rendered detail pages so the footer does not jump (CLS) */
 #project-detail, #volunteer-detail, #achievements-detail { min-height: 130vh; }
+
+/* Round 2 fixes: tap targets + tabs that wrap on small screens */
+.seg { flex-wrap: wrap; max-width: 100%; border-radius: 18px; }
+.footer a { display: inline-block; padding: .75rem .5rem; margin: -.75rem -.5rem; }
+a.link { display: inline-block; padding: .7rem 0; margin: -.7rem 0; }
+.project__actions .link, .link--ext { padding: .55rem 0; margin: -.55rem 0; }
+@media (max-width: 720px) { .seg__b { padding: .5rem .85rem; } }
+.contact__links a { display: inline-block; padding: .6rem .3rem; margin: -.6rem -.3rem; }
