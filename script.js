@@ -227,7 +227,7 @@ function previewHTML(p) {
         <div class="d-preview__frame">
           <div class="d-preview__bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span class="d-preview__url">${esc(bare(v[0].open || v[0].url))}</span><button type="button" class="d-preview__exit" data-exit>Exit fullscreen <kbd>Esc</kbd></button></div>
           <div class="d-preview__screen">
-            <button type="button" class="d-preview__load" data-load>${pv.video ? '▶ Play the video' : '▶ Load the live preview'}</button>
+            <button type="button" class="d-preview__load" data-load><span class="pl-btn">${pv.video ? '▶ Play the video' : '▶ Load the live preview'}</span><span>${pv.video ? 'Plays right here' : 'Runs right here, or go ⛶ Fullscreen'}</span></button>
           </div>
         </div>
       </div>
