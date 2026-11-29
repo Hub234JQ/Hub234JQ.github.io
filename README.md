@@ -151,6 +151,8 @@ backend with fictional seed data). No server, database or keys.
 - `state.js` makes writes show up on screen by editing the in-memory recordings: MusterGo check-ins, undo,
   resets, resolving/logging issues, announcements; SGEN posts, likes, comments, event interest, joining.
   Nothing is saved — a reload starts from the recorded data (SGEN keeps joins for the tab in `sessionStorage`).
+- MusterGo on a phone (≤768px wide): `mockApi.js` sets `mg_ui_mode` from the screen width (the real app does this at login)
+  and sends `/` and `/dashboard` to `/mobile`; the guide then uses `phoneSteps` / `phoneNote` instead of `steps`.
 - `guide.js` (same file in both) adds the "Demo · Open guide" pill and a "try this" panel that opens on the
   first visit (localStorage keys `mg_demo_guide_seen` / `sgen_demo_guide_seen`). Steps are set in `mockApi.js`.
 
