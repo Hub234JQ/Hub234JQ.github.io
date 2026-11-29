@@ -460,6 +460,19 @@ if (form) {
     const data = new FormData(form);
     const subject = encodeURIComponent(`Portfolio enquiry from ${data.get('name')}`);
     const body = encodeURIComponent(`${data.get('message')}\n\n— ${data.get('name')} (${data.get('email')})`);
+    const plain = `To: kokjunqi@gmail.com
+Subject: Portfolio enquiry from ${data.get('name')}
+
+${data.get('message')}
+
+— ${data.get('name')} (${data.get('email')})`;
+    // Many people have no email app set up, so also copy the message and say what happened.
+    const note = $('.form__note', form);
+    const say = (t) => { if (note) { note.textContent = t; note.classList.add('is-success'); } };
+    const copied = navigator.clipboard ? navigator.clipboard.writeText(plain).then(() => true, () => false) : Promise.resolve(false);
+    copied.then((ok) => say(ok
+      ? 'Your email app should open now. If nothing happened, your message is copied: paste it into a new email to kokjunqi@gmail.com.'
+      : 'Your email app should open now. If nothing happened, email me directly at kokjunqi@gmail.com.'));
     window.location.href = `mailto:kokjunqi@gmail.com?subject=${subject}&body=${body}`;
   });
 }
