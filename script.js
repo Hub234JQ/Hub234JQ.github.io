@@ -2,6 +2,7 @@
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const bare = (u) => u.replace(/^https?:\/\//, '');
 const ARROW = '→';
 
 // Data files reference the original .jpg/.png; the site serves WebP copies made by optimize_images.py:
@@ -181,6 +182,8 @@ if (detail && typeof PROJECTS !== 'undefined') {
           </div>
         </div>
 
+        ${previewHTML(p)}
+
         ${galleryHTML(shots, p.title, 'screenshot')}
 
         <nav class="d-nav" aria-label="More projects">
@@ -189,7 +192,69 @@ if (detail && typeof PROJECTS !== 'undefined') {
         </nav>
       </div>`;
     mountLightbox(shots, p.title);
+    mountPreview(p);
   }
+}
+
+
+// ---------- Live preview (old sites shown right inside the portfolio) ----------
+// A project with `preview: { versions: [{label, url}], phone: true }` gets an embedded, click-to-load
+// preview with version tabs and a desktop / phone switch. Nothing loads until the visitor asks.
+function previewHTML(p) {
+  const pv = p.preview;
+  if (!pv?.versions?.length) return '';
+  const v = pv.versions;
+  return `
+    <section class="d-preview reveal" id="preview" aria-label="Live preview">
+      <div class="d-preview__head">
+        <p class="kicker">${pv.video ? 'Watch' : 'Live preview'}</p>
+        <div class="d-preview__tools">
+          ${v.length > 1 ? `<div class="seg" role="tablist" aria-label="Version">${v.map((x, n) => `<button type="button" role="tab" class="seg__b" data-ver="${n}" aria-selected="${n === 0}">${esc(x.label)}</button>`).join('')}</div>` : ''}
+          ${pv.video ? '' : `<div class="seg" role="group" aria-label="Screen size">
+            <button type="button" class="seg__b" data-size="desktop" aria-pressed="${!pv.phone}">Desktop</button>
+            <button type="button" class="seg__b" data-size="phone" aria-pressed="${!!pv.phone}">Phone</button>
+          </div>`}
+          <a class="btn btn--small btn--ghost d-preview__open" href="${esc(v[0].open || v[0].url)}" target="_blank" rel="noopener">${pv.video ? 'Watch on YouTube' : 'Open in new tab'} ↗</a>
+        </div>
+      </div>
+      <div class="d-preview__stage ${pv.phone ? 'is-phone' : ''}">
+        <div class="d-preview__frame">
+          <div class="d-preview__bar" aria-hidden="true"><i></i><i></i><i></i><span class="d-preview__url">${esc(bare(v[0].open || v[0].url))}</span></div>
+          <div class="d-preview__screen">
+            <button type="button" class="d-preview__load" data-load>${pv.video ? '▶ Play the video' : '▶ Load the live preview'}</button>
+          </div>
+        </div>
+      </div>
+      ${pv.note ? `<p class="d-preview__note">${esc(pv.note)}</p>` : ''}
+    </section>`;
+}
+function mountPreview(p) {
+  const pv = p.preview, root = document.getElementById('preview');
+  if (!pv?.versions?.length || !root) return;
+  const screen = root.querySelector('.d-preview__screen'), stage = root.querySelector('.d-preview__stage');
+  const urlEl = root.querySelector('.d-preview__url'), open = root.querySelector('.d-preview__open');
+  let ver = 0, loaded = false;
+  const show = () => {
+    const x = pv.versions[ver];
+    urlEl.textContent = bare(x.open || x.url);
+    open.href = x.open || x.url;
+    if (!loaded) return;
+    screen.innerHTML = `<iframe src="${esc(x.url)}${pv.video ? (x.url.includes('?') ? '&' : '?') + 'autoplay=1&rel=0' : ''}" title="${esc(p.title)} — ${esc(x.label)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  };
+  root.addEventListener('click', (e) => {
+    if (e.target.closest('[data-load]')) { loaded = true; show(); return; }
+    const vb = e.target.closest('[data-ver]');
+    if (vb) {
+      ver = +vb.dataset.ver;
+      root.querySelectorAll('[data-ver]').forEach((b) => b.setAttribute('aria-selected', String(b === vb)));
+      show();
+    }
+    const sb = e.target.closest('[data-size]');
+    if (sb) {
+      stage.classList.toggle('is-phone', sb.dataset.size === 'phone');
+      root.querySelectorAll('[data-size]').forEach((b) => b.setAttribute('aria-pressed', String(b === sb)));
+    }
+  });
 }
 
 // ---------- Volunteering: home cards ----------
