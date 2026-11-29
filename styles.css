@@ -497,3 +497,28 @@ body.preview-locked { overflow: hidden; }
   .pm__stage { padding: 0; border: 0; background: none; }
   .pm__stage .d-preview__frame { max-width: none !important; border-radius: 12px; }
 }
+
+/* ---------- Smooth, modern scrolling ---------- */
+.scroll-progress { position: fixed; inset: 0 0 auto; height: 3px; z-index: 120; background: var(--grad); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; }
+.to-top { position: fixed; right: 22px; bottom: 22px; z-index: 90; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%;
+  background: var(--surface); color: var(--text); box-shadow: 0 12px 30px -10px var(--shadow); cursor: pointer; opacity: 0; transform: translateY(12px) scale(.9); pointer-events: none;
+  transition: opacity .3s, transform .3s; }
+.to-top.is-shown { opacity: 1; transform: none; pointer-events: auto; }
+.to-top.is-shown:hover { transform: translateY(-2px); }
+.to-top svg { position: absolute; inset: 2px; width: 44px; height: 44px; transform: rotate(-90deg); }
+.to-top circle { fill: none; stroke-width: 2.5; }
+.to-top__track { stroke: var(--border); }
+.to-top__ring { stroke: var(--accent); stroke-linecap: round; transition: stroke-dashoffset .1s linear; }
+.to-top span { position: relative; font-weight: 700; font-size: 1.05rem; }
+.nav__inner { transition: height .3s ease; }
+.nav.is-scrolled .nav__inner { height: 60px; }
+.reveal { opacity: 0; transform: translateY(28px) scale(.985); filter: blur(4px);
+  transition: opacity .8s cubic-bezier(.2,.7,.2,1) var(--d, 0ms), transform .8s cubic-bezier(.2,.7,.2,1) var(--d, 0ms), filter .8s ease var(--d, 0ms); }
+.reveal.is-visible { opacity: 1; transform: none; filter: none; }
+.hero__card.reveal.is-visible { transform: rotate(1.5deg); }
+.hero__glow, .hero__text { will-change: transform; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { filter: none; transition: none; }
+  .to-top, .to-top__ring, .nav__inner { transition: none; }
+}
+@media (max-width: 720px) { .to-top { right: 14px; bottom: 14px; width: 44px; height: 44px; } .to-top svg { inset: 0; } }
