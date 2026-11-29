@@ -209,10 +209,10 @@ const PROJECTS = [
     place: "ITE · Front-end Web Development",
     role: "Main developer",
     colors: ["#10b981", "#a3e635"],
-    summary: "A responsive online store for earphones and headphones, built from my own Adobe XD design, with a working JavaScript cart.",
+    summary: "A responsive online store for earphones and headphones, built from my own Adobe XD design, with a working JavaScript cart. Refreshed in 2026.",
     stack: ["HTML5", "Bootstrap", "JavaScript", "Adobe XD"],
-    preview: { note: "The real store, running here. Try adding earphones to the cart.", versions: [{ label: "Live site", url: "https://hub234jq.github.io/Earbud-E-commerce/" }] },
-    links: [{ label: "Visit site", url: "https://hub234jq.github.io/Earbud-E-commerce/" }],
+    preview: { note: "Both versions are live. In the 2026 refresh, add something to the cart, search, or switch to dark mode.", versions: [{ label: "2026 refresh", url: "https://hub234jq.github.io/Earbud-E-commerce/" }, { label: "Original 2023", url: "https://hub234jq.github.io/Earbud-E-commerce/original-2023/" }] },
+    links: [{ label: "Visit site", url: "https://hub234jq.github.io/Earbud-E-commerce/" }, { label: "Original 2023 version", url: "https://hub234jq.github.io/Earbud-E-commerce/original-2023/" }],
     problem: "The brief: turn my own Adobe XD mockup from an earlier lab into a real, responsive online store, in six weeks (May to June 2023).",
     solution: "A full shopping flow, from the home page to products, cart and order confirmation, that adapts from desktop to mobile using Bootstrap.",
     contributions: [
@@ -221,15 +221,20 @@ const PROJECTS = [
       "Added an order confirmation page with an estimated delivery date, like a real store.",
       "Designed the footer with social links, policy pages and back-to-top navigation."
     ],
-    note: "This is a demo store. Nothing is actually for sale.",
+    note: "This is a demo store. Nothing is actually for sale. In 2026 I redesigned it without Bootstrap: a cart that follows you between pages, working search and filters, checkout with a receipt, and light/dark themes. The 2023 original is still live.",
     gallery: [
-      { src: "images/projects/earsound/01.jpg", caption: "Responsive layout on a narrow screen" },
-      { src: "images/projects/earsound/02.jpg", caption: "Product catalogue" },
-      { src: "images/projects/earsound/03.jpg", caption: "Working JavaScript cart" },
-      { src: "images/projects/earsound/04.jpg", caption: "Order confirmation" },
-      { src: "images/projects/earsound/05.jpg", caption: "Feedback form" },
-      { src: "images/projects/earsound/06.jpg", caption: "About us" },
-      { src: "images/projects/earsound/07.jpg", caption: "Hand-written HTML with Bootstrap" }
+      { src: "images/projects/earsound/08.jpg", caption: "2026 refresh: home page" },
+      { src: "images/projects/earsound/09.jpg", caption: "2026: product grid with filters (dark mode)" },
+      { src: "images/projects/earsound/10.jpg", caption: "2026: cart with quantities and order summary" },
+      { src: "images/projects/earsound/11.jpg", caption: "2026: order confirmation with receipt" },
+      { src: "images/projects/earsound/12.jpg", caption: "2026: on a phone" },
+      { src: "images/projects/earsound/01.jpg", caption: "2023: responsive layout on a narrow screen" },
+      { src: "images/projects/earsound/02.jpg", caption: "2023: product catalogue" },
+      { src: "images/projects/earsound/03.jpg", caption: "2023: JavaScript cart" },
+      { src: "images/projects/earsound/04.jpg", caption: "2023: order confirmation" },
+      { src: "images/projects/earsound/05.jpg", caption: "2023: feedback form" },
+      { src: "images/projects/earsound/06.jpg", caption: "2023: about us" },
+      { src: "images/projects/earsound/07.jpg", caption: "2023: hand-written HTML with Bootstrap" }
     ]
   },
   {
