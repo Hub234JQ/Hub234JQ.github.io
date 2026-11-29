@@ -214,12 +214,13 @@ function previewHTML(p) {
             <button type="button" class="seg__b" data-size="desktop" aria-pressed="${!pv.phone}">Desktop</button>
             <button type="button" class="seg__b" data-size="phone" aria-pressed="${!!pv.phone}">Phone</button>
           </div>`}
+          <button type="button" class="btn btn--small btn--ghost d-preview__full" data-full aria-label="Show the preview fullscreen">⛶ Fullscreen</button>
           <a class="btn btn--small btn--ghost d-preview__open" href="${esc(v[0].open || v[0].url)}" target="_blank" rel="noopener">${pv.video ? 'Watch on YouTube' : 'Open in new tab'} ↗</a>
         </div>
       </div>
       <div class="d-preview__stage ${pv.phone ? 'is-phone' : ''}">
         <div class="d-preview__frame">
-          <div class="d-preview__bar" aria-hidden="true"><i></i><i></i><i></i><span class="d-preview__url">${esc(bare(v[0].open || v[0].url))}</span></div>
+          <div class="d-preview__bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span class="d-preview__url">${esc(bare(v[0].open || v[0].url))}</span><button type="button" class="d-preview__exit" data-exit>Exit fullscreen <kbd>Esc</kbd></button></div>
           <div class="d-preview__screen">
             <button type="button" class="d-preview__load" data-load>${pv.video ? '▶ Play the video' : '▶ Load the live preview'}</button>
           </div>
@@ -241,8 +242,23 @@ function mountPreview(p) {
     if (!loaded) return;
     screen.innerHTML = `<iframe src="${esc(x.url)}${pv.video ? (x.url.includes('?') ? '&' : '?') + 'autoplay=1&rel=0' : ''}" title="${esc(p.title)} — ${esc(x.label)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
   };
+  // Fullscreen: real browser fullscreen where supported (Esc exits even while the embedded site has focus);
+  // otherwise (e.g. iPhone Safari) a full-window overlay that Esc or the Exit button closes.
+  const enterFull = () => {
+    const fallback = () => { stage.classList.add('is-full'); document.body.classList.add('preview-locked'); };
+    if (stage.requestFullscreen) stage.requestFullscreen().catch(fallback);
+    else fallback();
+  };
+  const exitFull = () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    stage.classList.remove('is-full'); document.body.classList.remove('preview-locked');
+  };
+  document.addEventListener('fullscreenchange', () => stage.classList.toggle('in-full', document.fullscreenElement === stage));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && stage.classList.contains('is-full')) exitFull(); });
   root.addEventListener('click', (e) => {
     if (e.target.closest('[data-load]')) { loaded = true; show(); return; }
+    if (e.target.closest('[data-full]')) { if (!loaded) { loaded = true; show(); } enterFull(); return; }
+    if (e.target.closest('[data-exit]')) { exitFull(); return; }
     const vb = e.target.closest('[data-ver]');
     if (vb) {
       ver = +vb.dataset.ver;
@@ -251,8 +267,11 @@ function mountPreview(p) {
     }
     const sb = e.target.closest('[data-size]');
     if (sb) {
+      const was = stage.classList.contains('is-phone');
       stage.classList.toggle('is-phone', sb.dataset.size === 'phone');
       root.querySelectorAll('[data-size]').forEach((b) => b.setAttribute('aria-pressed', String(b === sb)));
+      // Apps that pick their layout by screen width (e.g. the MusterGo demo) need a reload to switch.
+      if (pv.reloadOnResize && loaded && was !== stage.classList.contains('is-phone')) setTimeout(show, 380);
     }
   });
 }

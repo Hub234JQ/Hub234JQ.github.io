@@ -100,6 +100,8 @@ Hero, About, Experience timeline, toolkit, certifications, the short award list 
   (← → / Esc keys, focus returns to the clicked photo). Used by project, volunteer and achievements pages.
 
 - `previewHTML(p)` + `mountPreview(p)` — "Live preview" panel (browser-style frame, desktop/phone switch, version tabs).
+  Fullscreen button (real browser fullscreen, Esc exits; full-window fallback where unsupported, Esc/Exit closes).
+  `reloadOnResize: true` reloads the iframe on Desktop/Phone switch (MusterGo picks its layout by width).
   **Click-to-load**: no iframe exists until the visitor presses play, so it costs nothing on page load. Only embed sites
   that allow framing (the owner's own `hub234jq.github.io/*` sites and YouTube do; GitHub README pages are not apps).
 - Contact form: submits via `mailto:` (no backend), copies the message to the clipboard and explains the fallback.

@@ -23,6 +23,7 @@ const PROJECTS = [
     summary: "A live headcount and attendance app for SCCCI overseas delegations, built so that no one gets left behind. Staff track trips on desktop while delegates check in by QR code or face scan on mobile.",
     cardDetail: "I built the <strong>admin dashboard and authentication</strong>, including a 25-key permission system for role-based access. I also built <strong>offline-first attendance sync</strong> for low-connectivity trips, and I <strong>deployed the full stack</strong> to Alibaba Cloud with Nginx and PM2.",
     stack: ["React", "Vite", "Node.js", "Express", "PostgreSQL (Neon)", "JWT", "Alibaba Cloud ECS", "Nginx", "PM2"],
+    preview: { reloadOnResize: true, note: "The interactive demo, running here with fictional data. The guide shows which screens I built. Switch to Phone to see the app staff carry on trips.", versions: [{ label: "Interactive demo", url: "https://hub234jq.github.io/demos/mustergo/" }] },
     links: [{ label: "Try the interactive demo", url: "demos/mustergo/" }],
     stats: [
       { value: "25", label: "Permission keys" },
@@ -99,6 +100,7 @@ const PROJECTS = [
     colors: ["#7c5cff", "#22d3ee"],
     summary: "A web app that connects Singaporean youths and seniors through shared interests. I built the real-time messaging feature.",
     stack: ["Python", "Flask", "Flask-SocketIO", "HTML/CSS", "JavaScript"],
+    preview: { note: "The interactive demo, running here with fictional data. Start with the chat: that's the part I built.", versions: [{ label: "Interactive demo", url: "https://hub234jq.github.io/demos/sgen/" }] },
     links: [{ label: "Try the interactive demo", url: "demos/sgen/" }],
     problem: "Youths and seniors in Singapore often live side by side but rarely connect. SGEN matches them through shared interests, such as cooking, gardening or games, so they can start a conversation.",
     solution: "A web platform where users create profiles, get matched by interest and chat with each other.",
