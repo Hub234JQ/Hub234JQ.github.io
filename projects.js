@@ -158,6 +158,7 @@ const PROJECTS = [
     colors: ["#8b5cf6", "#ec4899"],
     summary: "The club's website, which showcases its events, volunteering initiatives and impact so new members can see what the club does and join in.",
     stack: ["HTML", "CSS", "JavaScript", "UI/UX"],
+    preview: { note: "The real site, running here. Use its menu to explore Events, About and the sign-up form.", versions: [{ label: "Live site", url: "https://hub234jq.github.io/UIUX-Assigment/index.html" }] },
     links: [{ label: "Visit site", url: "https://hub234jq.github.io/UIUX-Assigment/index.html" }],
     problem: "Prospective members had no easy way to see what the Community Service Club does or how to get involved.",
     solution: "A website that presents the club's featured events, photo highlights and volunteering programmes, with a clear path to join.",
@@ -210,6 +211,7 @@ const PROJECTS = [
     colors: ["#10b981", "#a3e635"],
     summary: "A responsive online store for earphones and headphones, built from my own Adobe XD design, with a working JavaScript cart.",
     stack: ["HTML5", "Bootstrap", "JavaScript", "Adobe XD"],
+    preview: { note: "The real store, running here. Try adding earphones to the cart.", versions: [{ label: "Live site", url: "https://hub234jq.github.io/Earbud-E-commerce/" }] },
     links: [{ label: "Visit site", url: "https://hub234jq.github.io/Earbud-E-commerce/" }],
     problem: "The brief: turn my own Adobe XD mockup from an earlier lab into a real, responsive online store, in six weeks (May to June 2023).",
     solution: "A full shopping flow, from the home page to products, cart and order confirmation, that adapts from desktop to mobile using Bootstrap.",
@@ -240,6 +242,7 @@ const PROJECTS = [
     colors: ["#0284c7", "#38bdf8"],
     summary: "A 28-screen interactive prototype that guides users through common Windows 11 fixes, with tips drawn from my own troubleshooting.",
     stack: ["Adobe XD", "Prototyping", "UX Design"],
+    preview: { video: true, note: "A recorded walkthrough of the interactive Adobe XD prototype (28 screens).", versions: [{ label: "Walkthrough", url: "https://www.youtube-nocookie.com/embed/dpcMFYIhD8I", open: "https://www.youtube.com/watch?v=dpcMFYIhD8I" }] },
     links: [{ label: "Watch the walkthrough", url: "https://www.youtube.com/watch?v=dpcMFYIhD8I" }],
     stats: [
       { value: "28", label: "Screens" },
@@ -299,6 +302,7 @@ const PROJECTS = [
     colors: ["#f59e0b", "#ef4444"],
     summary: "My first web project: a fan-made in-game item store inspired by Honkai Impact 3rd.",
     stack: ["HTML", "CSS", "Adobe Dreamweaver"],
+    preview: { note: "Switch between my 2026 refresh and the original 2022 version. Both are live. Hover things for the easter eggs.", versions: [{ label: "2026 refresh", url: "https://hub234jq.github.io/Honkai-Impact-3rd-by-JQ/" }, { label: "Original 2022", url: "https://hub234jq.github.io/Honkai-Impact-3rd-by-JQ/original-2022/" }] },
     links: [{ label: "Visit site", url: "https://hub234jq.github.io/Honkai-Impact-3rd-by-JQ/" }, { label: "Original 2022 version", url: "https://hub234jq.github.io/Honkai-Impact-3rd-by-JQ/original-2022/" }],
     problem: "My first web module: build a multi-page website from scratch. I chose a game I loved so I could be as creative as I wanted.",
     solution: "A store for in-game materials and characters, with plenty of hover animation, built in Dreamweaver using HTML and external CSS.",
@@ -325,6 +329,11 @@ const PROJECTS = [
     colors: ["#ea580c", "#facc15"],
     summary: "Product commercials and short-form videos, including a speaker ad and a gaming laptop promo.",
     stack: ["Adobe Premiere Rush", "Photoshop", "Lightroom Classic"],
+    preview: { video: true, phone: true, note: "Four short videos I shot and edited. Pick one to play it here.", versions: [
+      { label: "Speaker ad", url: "https://www.youtube-nocookie.com/embed/iszwpKTbllY", open: "https://youtube.com/shorts/iszwpKTbllY" },
+      { label: "Laptop vs PC", url: "https://www.youtube-nocookie.com/embed/8YQ3ndTywQ8", open: "https://youtube.com/shorts/8YQ3ndTywQ8" },
+      { label: "Skateboard", url: "https://www.youtube-nocookie.com/embed/SBcfgFshKmg", open: "https://youtube.com/shorts/SBcfgFshKmg" },
+      { label: "Kickboxing", url: "https://www.youtube-nocookie.com/embed/MmBxytuRvEs", open: "https://youtube.com/shorts/MmBxytuRvEs" }] },
     links: [
       { label: "Speaker commercial", url: "https://youtube.com/shorts/iszwpKTbllY" },
       { label: "Laptop vs PC vs mobile", url: "https://youtube.com/shorts/8YQ3ndTywQ8" },
