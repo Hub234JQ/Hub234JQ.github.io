@@ -158,13 +158,13 @@ const PROJECTS = [
     colors: ["#8b5cf6", "#ec4899"],
     summary: "The club's website, which showcases its events, volunteering initiatives and impact so new members can see what the club does and join in.",
     stack: ["HTML", "CSS", "JavaScript", "UI/UX"],
-    preview: { note: "The real site, running here. Use its menu to explore Events, About and the sign-up form.", versions: [{ label: "Live site", url: "https://hub234jq.github.io/UIUX-Assigment/index.html" }] },
+    preview: { note: "The real site, running here. Its guide shows which pages I built; use the site's menu for the rest.", versions: [{ label: "Live site", url: "https://hub234jq.github.io/UIUX-Assigment/index.html" }] },
     links: [{ label: "Visit site", url: "https://hub234jq.github.io/UIUX-Assigment/index.html" }],
     problem: "Prospective members had no easy way to see what the Community Service Club does or how to get involved.",
     solution: "A website that presents the club's featured events, photo highlights and volunteering programmes, with a clear path to join.",
     contributions: [
       "Co-led development and the UI/UX design of the site.",
-      "Built the featured events and photo highlight sections.",
+      "Built the home page (featured events, how to start volunteering), the About Us page and the six event detail pages; teammates built the Events listing, Contact and Sign Up pages.",
       "Wrote content focused on transparency, showing what each initiative achieved."
     ],
     gallery: [
