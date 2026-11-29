@@ -459,3 +459,5 @@ a.link { display: inline-block; padding: .7rem 0; margin: -.7rem 0; }
 .project__actions .link, .link--ext { padding: .55rem 0; margin: -.55rem 0; }
 @media (max-width: 720px) { .seg__b { padding: .5rem .85rem; } }
 .contact__links a { display: inline-block; padding: .6rem .3rem; margin: -.6rem -.3rem; }
+
+.form__note.is-success { color: var(--text); border-left: 3px solid #34d399; padding-left: .7rem; }
