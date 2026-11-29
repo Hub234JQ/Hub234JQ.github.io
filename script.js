@@ -109,6 +109,12 @@ function mountLightbox(items, title) {
   });
 }
 
+
+// ---------- Preview pop-up: "Try the demo" / "Visit site" open in-page instead of a new tab ----------
+const samePath = (a, b) => { try { const x = new URL(a, location.href), y = new URL(b, location.href); const h = (u) => (u.host === location.host ? 'hub234jq.github.io' : u.host.replace(/^www\./, '')); return h(x) === h(y) && x.pathname.replace(/index\.html$/, '') === y.pathname.replace(/index\.html$/, '') && (x.host !== 'www.youtube.com' || x.search === y.search); } catch { return false; } };
+const previewVer = (p, url) => (p.preview?.versions || []).findIndex((v) => samePath(v.open || v.url, url) || samePath(v.url, url));
+const pvAttrs = (p, url) => { const i = previewVer(p, url); return i < 0 ? '' : ` data-preview="${p.id}" data-pver="${i}"`; };
+
 // ---------- Home: project cards ----------
 const grid = $('#projects');
 if (grid && typeof PROJECTS !== 'undefined') {
@@ -123,7 +129,7 @@ if (grid && typeof PROJECTS !== 'undefined') {
         ${tags(p.stack, p.feature ? 6 : 4)}
         <div class="project__actions">
           <a class="link" href="${detailUrl(p)}">View details ${ARROW}</a>
-          ${p.links && p.links[0] ? `<a class="link link--ext" href="${p.links[0].url}" target="_blank" rel="noopener">${esc(p.links[0].label)} ↗</a>` : ''}
+          ${p.links && p.links[0] ? `<a class="link link--ext" href="${p.links[0].url}" target="_blank" rel="noopener"${pvAttrs(p, p.links[0].url)}>${esc(p.links[0].label)} ${previewVer(p, p.links[0].url) < 0 ? '↗' : '▸'}</a>` : ''}
           ${p.github ? `<a class="link link--ext" href="${p.github}" target="_blank" rel="noopener">${GH_ICON} GitHub</a>` : ''}
         </div>
       </div>
@@ -154,7 +160,7 @@ if (detail && typeof PROJECTS !== 'undefined') {
           <h1>${esc(p.title)}</h1>
           <p class="lead">${esc(p.summary)}</p>
           ${p.links?.length || p.linkNote || p.github ? `<div class="hero__cta">
-            ${(p.links || []).map((l, n) => `<a class="btn ${n ? 'btn--ghost' : ''}" href="${l.url}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}
+            ${(p.links || []).map((l, n) => `<a class="btn ${n ? 'btn--ghost' : ''}" href="${l.url}" target="_blank" rel="noopener"${pvAttrs(p, l.url)}>${previewVer(p, l.url) < 0 ? esc(l.label) + ' ↗' : '▶ ' + esc(l.label)}</a>`).join('')}
             ${p.github ? `<a class="btn ${p.links?.length ? 'btn--ghost' : ''}" href="${p.github}" target="_blank" rel="noopener">${GH_ICON} View code on GitHub</a>` : ''}
             ${p.linkNote ? `<span class="link--soon">${esc(p.linkNote)}</span>` : ''}
           </div>` : ''}
@@ -275,6 +281,89 @@ function mountPreview(p) {
     }
   });
 }
+
+
+function openPreviewModal(p, ver = 0, opener = null) {
+  const pv = p.preview; if (!pv?.versions?.length) return;
+  const v = pv.versions;
+  const wrap = document.createElement('div');
+  wrap.className = 'pm';
+  wrap.innerHTML = `
+    <div class="pm__panel" role="dialog" aria-modal="true" aria-label="${esc(p.title)}: live preview">
+      <div class="pm__head">
+        <div class="pm__title"><b>${esc(p.title)}</b><span>${pv.video ? 'Video' : 'Live preview'} · runs right here</span></div>
+        <div class="pm__tools">
+          ${v.length > 1 ? `<div class="seg" role="tablist" aria-label="Version">${v.map((x, n) => `<button type="button" role="tab" class="seg__b" data-ver="${n}" aria-selected="${n === ver}">${esc(x.label)}</button>`).join('')}</div>` : ''}
+          ${pv.video ? '' : `<div class="seg" role="group" aria-label="Screen size"><button type="button" class="seg__b" data-size="desktop" aria-pressed="${!pv.phone}">Desktop</button><button type="button" class="seg__b" data-size="phone" aria-pressed="${!!pv.phone}">Phone</button></div>`}
+          <button type="button" class="btn btn--small btn--ghost" data-full>⛶ Fullscreen</button>
+          <a class="btn btn--small btn--ghost pm__open" target="_blank" rel="noopener">${pv.video ? 'YouTube' : 'New tab'} ↗</a>
+          <button type="button" class="pm__close" data-close aria-label="Close (Esc)">×</button>
+        </div>
+      </div>
+      <div class="d-preview__stage pm__stage ${pv.phone ? 'is-phone' : ''}">
+        <div class="d-preview__frame">
+          <div class="d-preview__bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span class="d-preview__url"></span><button type="button" class="d-preview__exit" data-exit>Exit fullscreen <kbd>Esc</kbd></button></div>
+          <div class="d-preview__screen"></div>
+        </div>
+      </div>
+      <p class="pm__hint">Esc to close · ${pv.note ? esc(pv.note) : ''}</p>
+    </div>`;
+  document.body.appendChild(wrap);
+  document.body.classList.add('preview-locked');
+  const stage = wrap.querySelector('.pm__stage'), screen = wrap.querySelector('.d-preview__screen');
+  const show = () => {
+    const x = v[ver];
+    wrap.querySelector('.d-preview__url').textContent = bare(x.open || x.url);
+    wrap.querySelector('.pm__open').href = x.open || x.url;
+    screen.innerHTML = `<iframe src="${esc(x.url)}${pv.video ? (x.url.includes('?') ? '&' : '?') + 'autoplay=1&rel=0' : ''}" title="${esc(p.title)} — ${esc(x.label)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  };
+  const exitFull = () => { if (document.fullscreenElement) document.exitFullscreen(); stage.classList.remove('is-full'); };
+  const close = () => {
+    exitFull(); wrap.remove(); document.body.classList.remove('preview-locked');
+    document.removeEventListener('keydown', onKey, true); opener?.focus();
+  };
+  const onKey = (e) => {
+    if (e.key === 'Escape') {
+      if (document.fullscreenElement) return;            // the browser leaves fullscreen first
+      if (stage.classList.contains('is-full')) { stage.classList.remove('is-full'); return; }
+      close();
+    }
+    if (e.key === 'Tab') {                                 // keep focus inside the pop-up
+      const f = [...wrap.querySelectorAll('button, a, iframe')].filter((x) => x.offsetParent);
+      const i = f.indexOf(document.activeElement);
+      if (e.shiftKey ? i <= 0 : i === f.length - 1) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
+    }
+  };
+  document.addEventListener('keydown', onKey, true);
+  wrap.addEventListener('click', (e) => {
+    if (e.target === wrap || e.target.closest('[data-close]')) return close();
+    if (e.target.closest('[data-exit]')) return exitFull();
+    if (e.target.closest('[data-full]')) {
+      if (stage.requestFullscreen) stage.requestFullscreen().catch(() => stage.classList.add('is-full'));
+      else stage.classList.add('is-full');
+      return;
+    }
+    const vb = e.target.closest('[data-ver]');
+    if (vb) { ver = +vb.dataset.ver; wrap.querySelectorAll('[data-ver]').forEach((b) => b.setAttribute('aria-selected', String(b === vb))); show(); }
+    const sb = e.target.closest('[data-size]');
+    if (sb) {
+      const was = stage.classList.contains('is-phone');
+      stage.classList.toggle('is-phone', sb.dataset.size === 'phone');
+      wrap.querySelectorAll('[data-size]').forEach((b) => b.setAttribute('aria-pressed', String(b === sb)));
+      if (pv.reloadOnResize && was !== stage.classList.contains('is-phone')) setTimeout(show, 380);
+    }
+  });
+  show();
+  wrap.querySelector('[data-close]').focus();
+}
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[data-preview]');
+  if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const p = typeof PROJECTS !== 'undefined' && PROJECTS.find((x) => x.id === a.dataset.preview);
+  if (!p?.preview) return;
+  e.preventDefault();
+  openPreviewModal(p, +a.dataset.pver || 0, a);
+});
 
 // ---------- Volunteering: home cards ----------
 const volUrl = (v) => `volunteer.html?id=${encodeURIComponent(v.id)}`;
