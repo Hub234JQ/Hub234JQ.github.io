@@ -99,12 +99,12 @@ const PROJECTS = [
     role: "Game designer & director (AI-assisted development)",
     colors: ["#2563eb", "#22d3ee"],
     summary: "A Roblox fighting game with four original fighters, boss dungeons, gear and a neon city map. I design every system and direct AI coding agents to build it in Roblox Studio, then playtest each version.",
-    cardDetail: "I designed the <strong>fighters, combos and maps</strong>, and directed AI coding agents (Claude and Codex) to write the Luau. Every one of the <strong>226 versions</strong> was playtested in Studio before I accepted it.",
+    cardDetail: "I designed the <strong>fighters, combos and maps</strong>, and directed AI coding agents (Claude and Codex) to write the Luau. Each update is <strong>playtested in Studio</strong> before I accept it (now on v226).",
     stack: ["Roblox Studio", "Luau", "AI coding agents (Claude, Codex)", "Game design"],
     links: [{ label: "Open on Roblox", url: "https://www.roblox.com/games/126516662946404" }],
     stats: [
       { value: "4", label: "Original fighters" },
-      { value: "226", label: "Tested versions" },
+      { value: "v226", label: "Current build" },
       { value: "Live", label: "On Roblox" }
     ],
     problem: "I wanted to learn how real games are made: combat that feels good, systems that save progress, and maps that guide players. Battlegrounds games are popular on Roblox, so I set out to make one with my own characters.",
@@ -112,7 +112,7 @@ const PROJECTS = [
     contributions: [
       "<strong>Game design:</strong> four original fighters (Stretch Brawler, Soul Blade, Rift Warden, Rift Striker), each with its own move set, combo timing and ultimate.",
       "<strong>Directing the build:</strong> I wrote each feature as a clear brief, had AI coding agents implement it in Luau, and reviewed the result before keeping it.",
-      "<strong>Playtesting:</strong> every version was tested in Studio play mode, with what passed and what was still open recorded in a changelog.",
+      "<strong>Playtesting:</strong> each update is tested in Studio play mode, with what passed and what was still open recorded in a changelog.",
       "<strong>Prototyping:</strong> moves, maps and the first-session flow were mocked up as small web previews first, so I could tune timing before building them in the game.",
       "<strong>Content:</strong> dungeons and farm bosses, gear and equipment, the Shard Rally event, a title screen and an intro film."
     ],
@@ -138,13 +138,13 @@ const PROJECTS = [
     role: "Game designer & director (AI-assisted development)",
     colors: ["#16a34a", "#f59e0b"],
     summary: "A Roblox collecting game: sneak past guardians, steal mystery cages, hatch animals and ride them home to grow your ranch.",
-    cardDetail: "I designed the <strong>steal-and-escape loop</strong>, 14 animals across four stages, rarities and ranch income, and directed AI agents to build it. Each version is playtested in Studio.",
+    cardDetail: "I designed the <strong>steal-and-escape loop</strong>, 14 animals across four stages, rarities and ranch income, and directed AI agents to build it. Each update is playtested in Studio.",
     stack: ["Roblox Studio", "Luau", "DataStores", "AI coding agents (Claude, Codex)"],
     links: [{ label: "Open on Roblox", url: "https://www.roblox.com/games/135855245453947" }],
     stats: [
       { value: "14", label: "Animals" },
       { value: "4", label: "Stages" },
-      { value: "54", label: "Tested versions" }
+      { value: "v54", label: "Current build" }
     ],
     problem: "After a fighting game, I wanted to design something calmer with a strong collect-and-grow loop, where risk and reward are easy to feel.",
     solution: "Players run up a trail through four biomes, grab a mystery cage and escape the guardian. Animals hatch with a rarity, earn cash in pens, can be ridden, and train Speed so players reach harder stages.",
@@ -153,7 +153,7 @@ const PROJECTS = [
       "<strong>Progression:</strong> 14 animals over Clover Grove, Ember Ridge, Crystal Hollow and Twilight Wilds, with Common to Godly rarities.",
       "<strong>Riding:</strong> mounted animals with saddles and a ride height that adapts to the player's avatar.",
       "<strong>Economy and UI:</strong> pen income, an Animal Exchange to buy and sell, a collection journal and saved progress.",
-      "<strong>Testing:</strong> each version is checked in Studio play mode, with results and open issues logged in the changelog."
+      "<strong>Testing:</strong> each update is checked in Studio play mode, with results and open issues logged in the changelog."
     ],
     note: "Still in development and not yet listed publicly. Built with AI coding agents that I directed. The image is promotional icon art, not an in-game screenshot.",
     gallery: [
