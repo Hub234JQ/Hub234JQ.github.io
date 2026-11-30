@@ -156,7 +156,7 @@ if (detail && typeof PROJECTS !== 'undefined') {
         <div class="hero__glow" aria-hidden="true"></div>
         <div class="container">
           <a class="back" href="index.html#work">← All work</a>
-          <p class="kicker">${esc(p.category === 'data' ? 'Data & AI' : p.category === 'design' ? 'Design & Media' : p.category === 'mobile' ? 'Mobile' : 'Web')}${p.badge ? ' · ' + esc(p.badge) : ''}</p>
+          <p class="kicker">${esc(p.category === 'data' ? 'Data & AI' : p.category === 'design' ? 'Design & Media' : p.category === 'mobile' ? 'Mobile' : p.category === 'game' ? 'Games' : 'Web')}${p.badge ? ' · ' + esc(p.badge) : ''}</p>
           <h1>${esc(p.title)}</h1>
           <p class="lead">${esc(p.summary)}</p>
           ${p.links?.length || p.linkNote || p.github ? `<div class="hero__cta">
