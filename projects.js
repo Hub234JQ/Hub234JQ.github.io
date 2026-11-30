@@ -6,7 +6,7 @@
     Optional gallery: `gallery: [{ src: "images/projects/<id>/01.jpg", caption: "..." }]` (plain path strings also work).
   - links: buttons; a relative url like "demos/<id>/" points at a demo hosted in this site
   - github: repo URL (shows a GitHub button on the card and detail page)
-  - category: "web" | "data" | "mobile" | "design"
+  - category: "web" | "data" | "mobile" | "game" | "design"
 */
 const PROJECTS = [
   {
@@ -87,6 +87,77 @@ const PROJECTS = [
       { src: "images/projects/shopsphere/03.jpg", caption: "Marketing & operations overview by country" },
       { src: "images/projects/shopsphere/04.jpg", caption: "Data health: source freshness and pipeline status" },
       { src: "images/projects/shopsphere/05.jpg", caption: "Getting started guide for each staff role" }
+    ]
+  },
+  {
+    id: "dream-rift",
+    title: "Dream Rift: Battlegrounds",
+    badge: "Roblox game",
+    category: "game",
+    year: "2026",
+    place: "Personal project · Roblox",
+    role: "Game designer & director (AI-assisted development)",
+    colors: ["#2563eb", "#22d3ee"],
+    summary: "A Roblox fighting game with four original fighters, boss dungeons, gear and a neon city map. I design every system and direct AI coding agents to build it in Roblox Studio, then playtest each version.",
+    cardDetail: "I designed the <strong>fighters, combos and maps</strong>, and directed AI coding agents (Claude and Codex) to write the Luau. Every one of the <strong>226 versions</strong> was playtested in Studio before I accepted it.",
+    stack: ["Roblox Studio", "Luau", "AI coding agents (Claude, Codex)", "Game design"],
+    links: [{ label: "Open on Roblox", url: "https://www.roblox.com/games/126516662946404" }],
+    stats: [
+      { value: "4", label: "Original fighters" },
+      { value: "226", label: "Tested versions" },
+      { value: "Live", label: "On Roblox" }
+    ],
+    problem: "I wanted to learn how real games are made: combat that feels good, systems that save progress, and maps that guide players. Battlegrounds games are popular on Roblox, so I set out to make one with my own characters.",
+    solution: "Dream Rift is a 3D fighting game. Players unlock a fighter, learn its combos, clear dungeons and farm bosses for gear, then fight other players in the Neon District and the Rift Courtyard hub.",
+    contributions: [
+      "<strong>Game design:</strong> four original fighters (Stretch Brawler, Soul Blade, Rift Warden, Rift Striker), each with its own move set, combo timing and ultimate.",
+      "<strong>Directing the build:</strong> I wrote each feature as a clear brief, had AI coding agents implement it in Luau, and reviewed the result before keeping it.",
+      "<strong>Playtesting:</strong> every version was tested in Studio play mode, with what passed and what was still open recorded in a changelog.",
+      "<strong>Prototyping:</strong> moves, maps and the first-session flow were mocked up as small web previews first, so I could tune timing before building them in the game.",
+      "<strong>Content:</strong> dungeons and farm bosses, gear and equipment, the Shard Rally event, a title screen and an intro film."
+    ],
+    learned: "Directing AI agents is still real engineering. The quality came from precise briefs, small testable steps and refusing changes I had not seen working in play mode.",
+    note: "Built with AI coding agents that I directed. The design, briefs, testing and final decisions are mine. Roblox needs you to sign in to play. Artwork in the first images is promotional art, not in-game screenshots.",
+    gallery: [
+      { src: "images/projects/dream-rift/01.jpg", caption: "Promo artwork: Blueblade Awakening" },
+      { src: "images/projects/dream-rift/02.jpg", caption: "Map plan: the Rift Courtyard hub and its portals" },
+      { src: "images/projects/dream-rift/03.jpg", caption: "Map and HUD concept: Neon District" },
+      { src: "images/projects/dream-rift/04.jpg", caption: "Move preview: Rift Warden's blade combos" },
+      { src: "images/projects/dream-rift/05.jpg", caption: "Move preview: Rift Striker's combo chain" },
+      { src: "images/projects/dream-rift/06.jpg", caption: "First-session flow: unlock your first fighter" },
+      { src: "images/projects/dream-rift/07.jpg", caption: "Attack button icon" }
+    ]
+  },
+  {
+    id: "wildrun-ranch",
+    title: "Wildrun Ranch: Steal & Ride",
+    badge: "In progress",
+    category: "game",
+    year: "2026",
+    place: "Personal project · Roblox",
+    role: "Game designer & director (AI-assisted development)",
+    colors: ["#16a34a", "#f59e0b"],
+    summary: "A Roblox collecting game: sneak past guardians, steal mystery cages, hatch animals and ride them home to grow your ranch.",
+    cardDetail: "I designed the <strong>steal-and-escape loop</strong>, 14 animals across four stages, rarities and ranch income, and directed AI agents to build it. Each version is playtested in Studio.",
+    stack: ["Roblox Studio", "Luau", "DataStores", "AI coding agents (Claude, Codex)"],
+    links: [{ label: "Open on Roblox", url: "https://www.roblox.com/games/135855245453947" }],
+    stats: [
+      { value: "14", label: "Animals" },
+      { value: "4", label: "Stages" },
+      { value: "54", label: "Tested versions" }
+    ],
+    problem: "After a fighting game, I wanted to design something calmer with a strong collect-and-grow loop, where risk and reward are easy to feel.",
+    solution: "Players run up a trail through four biomes, grab a mystery cage and escape the guardian. Animals hatch with a rarity, earn cash in pens, can be ridden, and train Speed so players reach harder stages.",
+    contributions: [
+      "<strong>Core loop:</strong> steal, escape, hatch, house, earn. Low Speed means the guardian wakes sooner and chases faster.",
+      "<strong>Progression:</strong> 14 animals over Clover Grove, Ember Ridge, Crystal Hollow and Twilight Wilds, with Common to Godly rarities.",
+      "<strong>Riding:</strong> mounted animals with saddles and a ride height that adapts to the player's avatar.",
+      "<strong>Economy and UI:</strong> pen income, an Animal Exchange to buy and sell, a collection journal and saved progress.",
+      "<strong>Testing:</strong> each version is checked in Studio play mode, with results and open issues logged in the changelog."
+    ],
+    note: "Still in development and not yet listed publicly. Built with AI coding agents that I directed. The image is promotional icon art, not an in-game screenshot.",
+    gallery: [
+      { src: "images/projects/wildrun-ranch/01.jpg", caption: "Game icon artwork" }
     ]
   },
   {
