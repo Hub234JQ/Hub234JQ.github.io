@@ -160,8 +160,12 @@ const PROJECTS = [
       "<strong>Economy and UI:</strong> pen income, an Animal Exchange to buy and sell, a collection journal and saved progress.",
       "<strong>Testing:</strong> each update is checked in Studio play mode, with results and open issues logged in the changelog."
     ],
-    note: "Still in development and not yet listed publicly. Built with AI coding agents that I directed. The image is promotional icon art, not an in-game screenshot.",
+    note: "Still in development and not yet listed publicly. Built with AI coding agents that I directed. The gallery images are real in-game shots from Roblox Studio; the cover is promotional icon art.",
     gallery: [
+      { src: "images/projects/wildrun-ranch/game-01.jpg", caption: "In game: the animal lineup on Ranch Road" },
+      { src: "images/projects/wildrun-ranch/game-02.jpg", caption: "In game: barns and pens where animals earn cash" },
+      { src: "images/projects/wildrun-ranch/game-03.jpg", caption: "In game: Clover Grove's Moss Bear guardian, with Ember Ridge ahead" },
+      { src: "images/projects/wildrun-ranch/game-04.jpg", caption: "In game: Crystal Hollow's Amber Buffalo guarding the path to Twilight Wilds" },
       { src: "images/projects/wildrun-ranch/01.jpg", caption: "Game icon artwork" }
     ]
   },
