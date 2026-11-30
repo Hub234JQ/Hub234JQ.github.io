@@ -119,7 +119,7 @@ const pvAttrs = (p, url) => { const i = previewVer(p, url); return i < 0 ? '' : 
 const grid = $('#projects');
 if (grid && typeof PROJECTS !== 'undefined') {
   grid.innerHTML = PROJECTS.map((p) => `
-    <article class="project ${p.feature ? 'project--feature' : ''} reveal" data-cat="${p.category}">
+    <article class="project ${p.feature ? 'project--feature' : ''} reveal" data-cat="${p.category}" data-id="${p.id}">
       ${media(p)}
       <div class="project__body">
         <p class="project__meta">${esc(p.year)} · ${esc(p.place)} · ${esc(p.role)}</p>
@@ -526,20 +526,69 @@ if (navLinks.length) {
   $$('main section[id]').forEach((s) => spy.observe(s));
 }
 
-// ---------- Project filters ----------
-const chips = $$('.chip');
-chips.forEach((chip) => {
-  chip.addEventListener('click', () => {
-    chips.forEach((c) => c.classList.remove('is-active'));
-    chip.classList.add('is-active');
-    const f = chip.dataset.filter;
-    $$('.project').forEach((p) => {
-      const show = f === 'all' || p.dataset.cat === f;
-      p.classList.toggle('is-hidden', !show);
-      if (show) p.classList.add('is-visible');
-    });
+// ---------- Project filter, search & sort ----------
+if (grid && typeof PROJECTS !== 'undefined') {
+  const chips = $$('.filters .chip');
+  const q = $('#work-q'), sortSel = $('#work-sort'), live = $('#work-live'), count = $('#work-count'), empty = $('#work-empty');
+  const cards = $$('.project', grid);
+  const byId = Object.fromEntries(PROJECTS.map((p, i) => [p.id, { p, i }]));
+  const strip = (s) => String(s || '').replace(/<[^>]+>/g, ' ');
+  const hay = (p) => [p.title, p.summary, strip(p.cardDetail), p.place, p.role, p.year, p.badge, ...(p.stack || [])].join(' ').toLowerCase();
+  const hasLive = (p) => !!(p.preview || (p.links || []).length);
+  const yearOf = (p) => Math.max(...(String(p.year).match(/\d{4}/g) || [0]).map(Number));
+  const state = { cat: 'all', q: '', sort: 'featured', live: false };
+  if (matchMedia('(max-width: 720px)').matches) q.placeholder = 'Search name or tech…';
+
+  // read ?cat=game&sort=new&q=react&live=1 so filtered views can be shared
+  const sp = new URLSearchParams(location.search);
+  if (chips.some((c) => c.dataset.filter === sp.get('cat'))) state.cat = sp.get('cat');
+  if ([...sortSel.options].some((o) => o.value === sp.get('sort'))) state.sort = sp.get('sort');
+  state.q = (sp.get('q') || '').slice(0, 60); state.live = sp.get('live') === '1';
+
+  // counts on each chip
+  chips.forEach((c) => {
+    const n = c.dataset.filter === 'all' ? PROJECTS.length : PROJECTS.filter((p) => p.category === c.dataset.filter).length;
+    c.insertAdjacentHTML('beforeend', ` <span class="chip__n">${n}</span>`);
   });
-});
+
+  const apply = (fromUser) => {
+    const words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+    const order = [...cards].sort((a, b) => {
+      const A = byId[a.dataset.id], B = byId[b.dataset.id];
+      if (state.sort === 'new') return yearOf(B.p) - yearOf(A.p) || A.i - B.i;
+      if (state.sort === 'old') return yearOf(A.p) - yearOf(B.p) || A.i - B.i;
+      if (state.sort === 'az') return A.p.title.localeCompare(B.p.title);
+      return A.i - B.i;
+    });
+    let shown = 0;
+    order.forEach((card) => {
+      const p = byId[card.dataset.id].p, h = hay(p);
+      const ok = (state.cat === 'all' || p.category === state.cat) && (!state.live || hasLive(p)) && words.every((w) => h.includes(w));
+      card.classList.toggle('is-hidden', !ok);
+      if (ok) { shown++; card.classList.add('is-visible'); }
+      grid.appendChild(card); // re-order in place
+    });
+    chips.forEach((c) => { const on = c.dataset.filter === state.cat; c.classList.toggle('is-active', on); c.setAttribute('aria-pressed', on); });
+    live.setAttribute('aria-pressed', state.live); live.classList.toggle('is-active', state.live);
+    sortSel.value = state.sort; if (q.value !== state.q) q.value = state.q;
+    const filtered = state.cat !== 'all' || state.q || state.live;
+    count.textContent = filtered ? `Showing ${shown} of ${PROJECTS.length} projects` : `${PROJECTS.length} projects`;
+    empty.hidden = shown > 0;
+    if (fromUser) {
+      const u = new URL(location.href);
+      for (const [k, v, d] of [['cat', state.cat, 'all'], ['sort', state.sort, 'featured'], ['q', state.q.trim(), ''], ['live', state.live ? '1' : '', '']]) v && v !== d ? u.searchParams.set(k, v) : u.searchParams.delete(k);
+      history.replaceState(history.state, '', u);
+    }
+  };
+
+  chips.forEach((c) => c.addEventListener('click', () => { state.cat = c.dataset.filter; apply(true); }));
+  let t; q.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { state.q = q.value; apply(true); }, 120); });
+  q.addEventListener('keydown', (e) => { if (e.key === 'Escape' && q.value) { e.stopPropagation(); state.q = ''; apply(true); } });
+  sortSel.addEventListener('change', () => { state.sort = sortSel.value; apply(true); });
+  live.addEventListener('click', () => { state.live = !state.live; apply(true); });
+  $('#work-clear').addEventListener('click', () => { Object.assign(state, { cat: 'all', q: '', live: false }); apply(true); q.focus(); });
+  apply(false);
+}
 
 // ---------- Copy email ----------
 $$('.js-copy').forEach((btn) => {
