@@ -117,8 +117,13 @@ const PROJECTS = [
       "<strong>Content:</strong> dungeons and farm bosses, gear and equipment, the Shard Rally event, a title screen and an intro film."
     ],
     learned: "Directing AI agents is still real engineering. The quality came from precise briefs, small testable steps and refusing changes I had not seen working in play mode.",
-    note: "Built with AI coding agents that I directed. The design, briefs, testing and final decisions are mine. Roblox needs you to sign in to play. Artwork in the first images is promotional art, not in-game screenshots.",
+    note: "Built with AI coding agents that I directed. The design, briefs, testing and final decisions are mine. Roblox needs you to sign in to play. The first five images are real in-game shots from Roblox Studio. The cover and the Blueblade image are promotional art.",
     gallery: [
+      { src: "images/projects/dream-rift/game-01.jpg", caption: "In game: the Rift Courtyard hub arena" },
+      { src: "images/projects/dream-rift/game-02.jpg", caption: "In game: Neon District city map" },
+      { src: "images/projects/dream-rift/game-03.jpg", caption: "In game: Rift Observatory, with Neon District behind" },
+      { src: "images/projects/dream-rift/game-04.jpg", caption: "In game: Amber Crossing dungeon (Lv 15–35)" },
+      { src: "images/projects/dream-rift/game-05.jpg", caption: "In game: Training Ground with Combo and Break labs" },
       { src: "images/projects/dream-rift/01.jpg", caption: "Promo artwork: Blueblade Awakening" },
       { src: "images/projects/dream-rift/02.jpg", caption: "Map plan: the Rift Courtyard hub and its portals" },
       { src: "images/projects/dream-rift/03.jpg", caption: "Map and HUD concept: Neon District" },
