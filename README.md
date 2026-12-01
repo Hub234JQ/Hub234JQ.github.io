@@ -111,7 +111,7 @@ Hero, About, Experience timeline, toolkit, certifications, the short award list 
 - Detail-page containers (`#project-detail` etc.) have a `min-height` so the JS-rendered content doesn't cause layout shift.
 
 ### Testing (what was used to verify the site)
-Throwaway scripts (not in the repo): puppeteer-core + Edge for a page × size × theme matrix (overflow, broken images,
+Scripts in `tests/` (not published; see CODEX_HANDOFF.md §5): puppeteer-core + Edge for a page × size × theme matrix (overflow, broken images,
 console errors, tap-target size), an interaction run (theme toggle, filters, lightbox, previews, menu, form) and a
 demo run (MusterGo / SGEN flows); Lighthouse for performance/a11y/SEO.
 
