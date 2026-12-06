@@ -90,6 +90,46 @@ const PROJECTS = [
     ]
   },
   {
+    id: "revision-quiz",
+    github: "https://github.com/Hub234JQ/Revision-Quiz",
+    title: "Revision Quiz",
+    badge: "Live",
+    category: "web",
+    year: "2026",
+    place: "Personal project",
+    role: "Solo developer",
+    colors: ["#1240e0", "#4cc985"],
+    summary: "A revision web app for polytechnic students. Upload your notes, slides or lab files and AI turns them into a quiz, with a tracker that shows what you got right and wrong, and an AI tutor chat for every question.",
+    stack: ["HTML/CSS", "JavaScript", "Firebase Auth", "Cloud Firestore", "Gemini API", "PDF.js", "GitHub Pages"],
+    preview: { note: "The live app. Sign in with Google to try it, or open it in a new tab.", versions: [{ label: "Live app", url: "https://hub234jq.github.io/Revision-Quiz/" }] },
+    links: [{ label: "Open the app", url: "https://hub234jq.github.io/Revision-Quiz/" }],
+    stats: [
+      { value: "7", label: "File types it reads" },
+      { value: "30", label: "Questions per uploaded file" },
+      { value: "Live", label: "Sync across phone and laptop" }
+    ],
+    problem: "Revising for my Applied Machine Learning test meant flipping between lab PDFs, notebooks and slides with no way to test myself or see which topics I was weak in. Classmates had the same problem for every module.",
+    solution: "A single-page web app. Students sign in with Google, upload their own module files, and AI writes multiple-choice and write-the-code questions from them. A tracker shows one coloured square per question, and an AI tutor chat explains any question in simple words, with short code examples.",
+    contributions: [
+      "<strong>Quiz engine and tracker:</strong> shuffled quizzes by topic, \"only my wrong ones\" retries, resume where you stopped, and a per-question right/wrong tracker.",
+      "<strong>Make a quiz from your own files:</strong> reads PDF, HTML, Jupyter notebooks and text in the browser, then has Gemini write up to 30 questions per file, grounded in that material.",
+      "<strong>AI tutor chat:</strong> a draggable chat window for the question you are on, which handles informal messages and Singlish, keeps chat history per question, and switches to a faster model if one is slow.",
+      "<strong>Accounts and live sync:</strong> Google sign-in with Firebase, and each account's projects, progress and chats are kept private in Cloud Firestore and synced live between phone and laptop.",
+      "<strong>Mobile-first UI:</strong> designed for phones first, with large tap targets, a chat that stays above the keyboard, and light and dark themes."
+    ],
+    learned: "I learned to design for real students, not just myself. Prompts had to expect short forms and typos, explanations had to stay true to the lecture notes while using plain words, and sync had to keep each person's data separate.",
+    gallery: [
+      { src: "images/projects/revision-quiz/01.jpg", caption: "Home tracker: progress per lab, one square per question" },
+      { src: "images/projects/revision-quiz/02.jpg", caption: "Reviewing a question with its explanation" },
+      { src: "images/projects/revision-quiz/03.jpg", caption: "AI tutor chat with a short code example" },
+      { src: "images/projects/revision-quiz/04.jpg", caption: "New users start by making their first quiz" },
+      { src: "images/projects/revision-quiz/05.jpg", caption: "New project: upload notes, slides or lab files" },
+      { src: "images/projects/revision-quiz/06.jpg", caption: "Google sign-in with a privacy notice" },
+      { src: "images/projects/revision-quiz/07.jpg", caption: "Phone: tracker and question" },
+      { src: "images/projects/revision-quiz/08.jpg", caption: "Phone: chat window over the quiz" }
+    ]
+  },
+  {
     id: "dream-rift",
     title: "Dream Rift: Battlegrounds",
     badge: "Roblox game",
