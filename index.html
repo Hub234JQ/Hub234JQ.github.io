@@ -24,8 +24,8 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" /></noscript>
-  <script src="theme.js?v=20261206185336"></script>
-  <link rel="stylesheet" href="styles.css?v=20261206185336" />
+  <script src="theme.js?v=20261207211426"></script>
+  <link rel="stylesheet" href="styles.css?v=20261207211426" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kok Jun Qi", "url": "https://hub234jq.github.io/", "image": "https://hub234jq.github.io/images/og.jpg", "jobTitle": "Applied AI & Analytics student", "description": "Applied AI & Analytics student at Nanyang Polytechnic and aspiring game developer based in Singapore.", "address": {"@type": "PostalAddress", "addressCountry": "SG"}, "alumniOf": [{"@type": "EducationalOrganization", "name": "Nanyang Polytechnic"}, {"@type": "EducationalOrganization", "name": "ITE College Central"}], "knowsAbout": ["Python", "JavaScript", "React", "Node.js", "PostgreSQL", "Data analytics", "Power BI", "UI/UX design", "Game development"], "sameAs": ["https://github.com/Hub234JQ", "https://www.linkedin.com/in/jun-qi-kok-928b70263/"]}</script>
 </head>
 <body>
@@ -123,39 +123,9 @@
             <p class="kicker">02 / Selected work</p>
             <h2>Things I've built</h2>
           </div>
-          <div class="filters" role="group" aria-label="Filter projects">
-            <button class="chip is-active" data-filter="all">All</button>
-            <button class="chip" data-filter="web">Web</button>
-            <button class="chip" data-filter="data">Data &amp; AI</button>
-            <button class="chip" data-filter="mobile">Mobile</button>
-            <button class="chip" data-filter="game">Games</button>
-            <button class="chip" data-filter="design">Design &amp; Media</button>
-          </div>
         </div>
-
-        <div class="work-tools reveal">
-          <label class="work-search">
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            <input type="search" id="work-q" placeholder="Search name or tech, e.g. React, Python, Roblox" aria-label="Search projects" autocomplete="off">
-          </label>
-          <button type="button" class="work-toggle" id="work-live" aria-pressed="false" title="Only show projects you can open, play or watch">▶ Try it live</button>
-          <label class="work-sort">
-            <span>Sort</span>
-            <select id="work-sort" aria-label="Sort projects">
-              <option value="featured">Featured</option>
-              <option value="new">Newest first</option>
-              <option value="old">Oldest first</option>
-              <option value="az">A–Z</option>
-            </select>
-          </label>
-          <p class="work-count" id="work-count" aria-live="polite"></p>
-        </div>
-
-        <div class="projects" id="projects"></div>
-        <div class="work-empty" id="work-empty" hidden>
-          <p>No projects match that.</p>
-          <button type="button" class="btn btn--ghost" id="work-clear">Clear filters</button>
-        </div>
+        <div class="projects selected-projects" id="selected-projects"></div>
+        <a class="btn btn--ghost all-projects" href="work.html">View all projects</a>
       </div>
     </section>
 
@@ -296,8 +266,8 @@
     </div>
   </footer>
 
-  <script src="projects.js?v=20261206185336" defer></script>
-  <script src="volunteer.js?v=20261206185336" defer></script>
-  <script src="script.js?v=20261206185336" defer></script>
+  <script src="projects.js?v=20261207211426" defer></script>
+  <script src="volunteer.js?v=20261207211426" defer></script>
+  <script src="script.js?v=20261207211426" defer></script>
 </body>
 </html>

@@ -10,6 +10,8 @@ Live site: **https://hub234jq.github.io** (GitHub Pages, repo `Hub234JQ/Hub234JQ
 
 ---
 
+The homepage features three compact project cards. The full searchable collection lives in `work.html`. Each project’s `cardSummary` supplies the short card copy.
+
 ## 1. Folder map
 
 | Path | What it is | Published? |

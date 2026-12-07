@@ -116,17 +116,33 @@ const previewVer = (p, url) => (p.preview?.versions || []).findIndex((v) => same
 const pvAttrs = (p, url) => { const i = previewVer(p, url); return i < 0 ? '' : ` data-preview="${p.id}" data-pver="${i}"`; };
 
 // ---------- Home: project cards ----------
+const selected = $('#selected-projects');
+if (selected) {
+  const params = new URLSearchParams(location.search);
+  if (['cat', 'sort', 'q', 'live'].some(key => params.has(key))) {
+    location.replace('work.html' + location.search + location.hash);
+  }
+  selected.innerHTML = ['mustergo', 'revision-quiz', 'dream-rift'].map(id => {
+    const p = PROJECTS.find(project => project.id === id);
+    return `<article class="project">
+      ${media(p)}
+      <div class="project__body">
+        <h3><a class="project__title" href="${detailUrl(p)}">${esc(p.title)}</a></h3>
+        <p>${esc(p.cardSummary)}</p>
+      </div>
+    </article>`;
+  }).join('');
+  $('.all-projects').textContent = `View all ${PROJECTS.length} projects →`;
+}
 const grid = $('#projects');
 if (grid && typeof PROJECTS !== 'undefined') {
   grid.innerHTML = PROJECTS.map((p) => `
-    <article class="project ${p.feature ? 'project--feature' : ''} reveal" data-cat="${p.category}" data-id="${p.id}">
+    <article class="project reveal" data-cat="${p.category}" data-id="${p.id}">
       ${media(p)}
       <div class="project__body">
-        <p class="project__meta">${esc(p.year)} · ${esc(p.place)} · ${esc(p.role)}</p>
         <h3><a class="project__title" href="${detailUrl(p)}">${esc(p.title)}</a>${badge(p)}</h3>
-        <p>${esc(p.summary)}</p>
-        ${p.feature && p.cardDetail ? `<p>${p.cardDetail}</p>` : ''}
-        ${tags(p.stack, p.feature ? 6 : 4)}
+        <p>${esc(p.cardSummary || p.summary)}</p>
+        ${tags(p.stack, 2)}
         <div class="project__actions">
           <a class="link" href="${detailUrl(p)}">View details ${ARROW}</a>
           ${p.links && p.links[0] ? `<a class="link link--ext" href="${p.links[0].url}" target="_blank" rel="noopener"${pvAttrs(p, p.links[0].url)}>${esc(p.links[0].label)} ${previewVer(p, p.links[0].url) < 0 ? '↗' : '▸'}</a>` : ''}
@@ -142,7 +158,7 @@ if (detail && typeof PROJECTS !== 'undefined') {
   const id = new URLSearchParams(location.search).get('id');
   const i = PROJECTS.findIndex((p) => p.id === id);
   if (i === -1) {
-    detail.innerHTML = `<div class="container notfound"><h1>Project not found</h1><p class="lead">That project doesn't exist or has moved.</p><a class="btn" href="index.html#work">Back to all work</a></div>`;
+    detail.innerHTML = `<div class="container notfound"><h1>Project not found</h1><p class="lead">That project doesn't exist or has moved.</p><a class="btn" href="work.html">Back to all work</a></div>`;
   } else {
     const p = PROJECTS[i];
     const prev = PROJECTS[(i - 1 + PROJECTS.length) % PROJECTS.length];
@@ -155,7 +171,7 @@ if (detail && typeof PROJECTS !== 'undefined') {
       <section class="d-hero">
         <div class="hero__glow" aria-hidden="true"></div>
         <div class="container">
-          <a class="back" href="index.html#work">← All work</a>
+          <a class="back" href="work.html">← All work</a>
           <p class="kicker">${esc(p.category === 'data' ? 'Data & AI' : p.category === 'design' ? 'Design & Media' : p.category === 'mobile' ? 'Mobile' : p.category === 'game' ? 'Games' : 'Web')}${p.badge ? ' · ' + esc(p.badge) : ''}</p>
           <h1>${esc(p.title)}</h1>
           <p class="lead">${esc(p.summary)}</p>
