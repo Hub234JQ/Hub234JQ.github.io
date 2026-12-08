@@ -11,7 +11,7 @@ const webp = (src, small) => src.replace(/\.(jpe?g|png)$/i, small ? '-sm.webp' :
 const srcset = (src) => `${webp(src, true)} 720w, ${webp(src)} 1280w`;
 
 // Image with gradient fallback (used for covers & cards). opts: { eager, sizes }
-function media(p, cls = 'project__media', src = `images/projects/${p.id}.jpg`, alt = `${p.title} screenshot`, opts = {}) {
+function media(p, cls = 'project__media', src = p.cover || `images/projects/${p.id}.jpg`, alt = p.coverAlt || `${p.title} screenshot`, opts = {}) {
   const [h1, h2] = p.colors || [];
   const load = opts.eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
   return `<div class="${cls}" data-fallback="${esc(p.title.split(' ')[0])}" style="--h1:${h1};--h2:${h2}">
