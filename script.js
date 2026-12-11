@@ -122,17 +122,20 @@ if (selected) {
   if (['cat', 'sort', 'q', 'live'].some(key => params.has(key))) {
     location.replace('work.html' + location.search + location.hash);
   }
-  selected.innerHTML = ['mustergo', 'revision-quiz', 'dream-rift'].map(id => {
-    const p = PROJECTS.find(project => project.id === id);
+  const featuredProjects = PROJECTS.filter(p => p.homeFeatured && !/in progress|pending/i.test(p.badge || ''));
+  selected.innerHTML = featuredProjects.map(p => {
+    const cover = p.homeCover || p.cover || `images/projects/${p.id}.jpg`;
+    const alt = p.homeCoverAlt || p.coverAlt || `${p.title} screenshot`;
     return `<article class="project">
-      ${media(p)}
+      ${media(p, 'project__media', cover, alt)}
       <div class="project__body">
         <h3><a class="project__title" href="${detailUrl(p)}">${esc(p.title)}</a></h3>
-        <p>${esc(p.cardSummary)}</p>
+        <p>${esc(p.cardSummary || p.summary)}</p>
+        <a class="link" href="${detailUrl(p)}">See how I built it ${ARROW}</a>
       </div>
     </article>`;
   }).join('');
-  $('.all-projects').textContent = `View all ${PROJECTS.length} projects →`;
+  $('.all-projects').textContent = `Explore all ${PROJECTS.length} projects →`;
 }
 const grid = $('#projects');
 if (grid && typeof PROJECTS !== 'undefined') {
@@ -171,7 +174,6 @@ if (detail && typeof PROJECTS !== 'undefined') {
       <section class="d-hero">
         <div class="hero__glow" aria-hidden="true"></div>
         <div class="container">
-          <a class="back" href="work.html">← All work</a>
           <p class="kicker">${esc(p.category === 'data' ? 'Data & AI' : p.category === 'design' ? 'Design & Media' : p.category === 'mobile' ? 'Mobile' : p.category === 'game' ? 'Games' : 'Web')}${p.badge ? ' · ' + esc(p.badge) : ''}</p>
           <h1>${esc(p.title)}</h1>
           <p class="lead">${esc(p.summary)}</p>

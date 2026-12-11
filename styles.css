@@ -556,13 +556,15 @@ body.preview-locked { overflow: hidden; }
 }
 
 .selected-projects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.selected-projects .project__media { aspect-ratio: 3 / 1; }
-.selected-projects .project__body { padding: 1rem; }
+.selected-projects .project__media { aspect-ratio: 16 / 10; }
+.selected-projects .project__body { padding: 1.25rem; }
 .selected-projects h3 { margin-bottom: .35rem; }
+.selected-projects .project__body .link { margin-top: auto; padding-top: .65rem; width: fit-content; }
+#work .section__intro { max-width: 720px; margin: -1.3rem 0 1.5rem; color: var(--text-2); font-size: 1.05rem; }
 .all-projects { margin-top: 1.25rem; }
 .badge { white-space: nowrap; display: inline-block; }
 @media (max-width: 720px) {
   .selected-projects { grid-template-columns: 1fr; gap: .75rem; }
-  .selected-projects .project { display: grid; grid-template-columns: 25% 1fr; }
-  .selected-projects .project__media { aspect-ratio: auto; min-height: 100%; }
+  .selected-projects .project { display: grid; grid-template-columns: 32% 1fr; }
+  .selected-projects .project__media { aspect-ratio: 1 / 1; min-height: 0; }
 }
