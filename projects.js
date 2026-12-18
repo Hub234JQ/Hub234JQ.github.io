@@ -141,6 +141,44 @@ const PROJECTS = [
     ]
   },
   {
+    id: "hand-spell",
+    title: "Hand Spell",
+    badge: "Live · Patch",
+    category: "game",
+    year: "2026",
+    place: "Personal project · Patch.gg",
+    role: "Game designer & director (AI-assisted development)",
+    colors: ["#7c3aed", "#38e8ff"],
+    cardSummary: "Write English spell words in mid-air with your webcam or touch to cast Fire, Ice and Stone magic in a 3D painted valley.",
+    summary: "A 3D browser spellcasting sandbox on Patch, inspired by World Break's Dark Arts and Small Magic. Write FIRE, ICE or STONE in mid-air with your hand or mouse to unleash elemental magic on destructible cottages, NPCs and a summonable Golem boss.",
+    cardDetail: "I designed the <strong>webcam hand-written word spell loop</strong> (FIRE, ICE, STONE), destructible hamlet physics, NPC reactions and layered Web Audio SFX, then directed AI coding agents to build and publish it live on Patch.",
+    stack: ["Three.js", "TypeScript", "MediaPipe HandLandmarker", "Web Audio API", "Vite", "Patch.gg"],
+    links: [
+      { label: "Play live on Patch", url: "https://patch.gg/play/jq9/hand-spell" },
+      { label: "Patch game page", url: "https://patch.gg/games/jq9/hand-spell" }
+    ],
+    stats: [
+      { value: "3", label: "Word spells (FIRE / ICE / STONE)" },
+      { value: "100%", label: "Local on-device hand tracking" },
+      { value: "Live", label: "Desktop & mobile on Patch" }
+    ],
+    problem: "Most browser magic games bind spells to hotkeys. I wanted casting to feel like writing glowing Dark Art script across the sky in anime—using a regular webcam or phone screen with no extra hardware.",
+    solution: "Hand Spell pairs locally bundled MediaPipe hand tracking with an offline multi-stroke English word recognizer. Point your index finger to write FIRE, ICE or STONE across the sky, curl your fist between letters, and open your palm to unleash the spell in a hand-painted 3D valley.",
+    contributions: [
+      "<strong>Webcam & touch word-spell casting:</strong> 3D joint-angle finger tracking with a One-Euro adaptive filter, plus an offline multi-stroke raster + Levenshtein recognizer for free-style English writing.",
+      "<strong>Three elemental anime spells:</strong> Crimson Flare (spreading flames, smoke and embers), Cocytus Lance (5 lock-on crystal spears that freeze NPCs in ice prisons) and Gaia Meteor (sky-summoned boulder + erupting earth fangs).",
+      "<strong>Destructible hamlet & NPCs:</strong> stone-and-timber cottages, watchtower, crates, barrels, training dummies, wandering guards/mages and a summonable Hyperion Golem boss, with one-key village rebuild (R).",
+      "<strong>Painted Valley environment:</strong> integrated blendi's open-source Painted Valley (MIT/CC0) with swaying wildflower meadow, heaped cumulus clouds, mountains and time-of-day cycling (T).",
+      "<strong>Self-contained Patch release:</strong> bundled MediaPipe WASM and model weights locally to pass Patch's strict CSP, with procedural reverb Web Audio SFX and zero external runtime calls."
+    ],
+    learned: "Air-writing is much harder than single-gesture recognition because players need a clean pen-up state between letters. Switching from 2D Y-thresholds to 3D joint angles and adding a One-Euro filter made hand casting far more reliable.",
+    note: "Built with AI coding agents that I directed and playtested. Webcam video stays 100% local in your browser and is never uploaded. Environment adapted from blendi/painted-valley on Patch (MIT/CC0).",
+    gallery: [
+      { src: "images/projects/hand-spell/01.jpg", caption: "Painted Valley Edition (v0.2.0): wildflower meadow, cumulus clouds and destructible cottages" },
+      { src: "images/projects/hand-spell/02.jpg", caption: "Early Twilight Hamlet build (v0.1.0): moonlit cobblestone plaza and arcane floor seal" }
+    ]
+  },
+  {
     id: "dream-rift",
     title: "Dream Rift: Battlegrounds",
     badge: "Roblox game",
