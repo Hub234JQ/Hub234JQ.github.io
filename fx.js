@@ -173,7 +173,7 @@
     }));
     if (!skipped) await wait(250);
     finish();
-    if (!skipped) scrollFrames(agents.map((a) => ({ ...a })));
+    scrollFrames();
   }
 
   // After the intro, two agents quickly frame each section heading the first time it scrolls into view.
@@ -204,14 +204,15 @@
   }
 
   if (isHome && !reduce && params.get('build') !== 'off') {
-    let seen = false; try { seen = sessionStorage.getItem('jq_built') === '1'; } catch {}
+    // plays on every visit to the home page (automated browsers skip it unless ?build=1)
     const forced = params.get('build') === '1';
-    const run = (forced || (!seen && !navigator.webdriver)) && document.visibilityState === 'visible';
+    const run = (forced || !navigator.webdriver) && document.visibilityState === 'visible';
     if (run) {
       if (forced) scrollTo(0, 0);
       // fonts change text sizes, so wait for them briefly before measuring
       Promise.race([document.fonts?.ready, wait(900)]).then(() => {
         if (scrollY < 120 || forced) buildTour(); // hides its targets synchronously first
+        else scrollFrames();
         document.documentElement.classList.remove('sw-pre');
       });
     } else document.documentElement.classList.remove('sw-pre');
