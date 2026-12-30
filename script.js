@@ -205,6 +205,8 @@ if (detail && typeof PROJECTS !== 'undefined') {
           </div>
         </div>
 
+        ${stackHTML(p)}
+
         ${previewHTML(p)}
 
         ${galleryHTML(shots, p.title, 'screenshot')}
@@ -215,10 +217,44 @@ if (detail && typeof PROJECTS !== 'undefined') {
         </nav>
       </div>`;
     mountLightbox(shots, p.title);
+    mountStack(p);
     mountPreview(p);
   }
 }
 
+
+// ---------- Interactive layer stack ("click a layer to inspect") ----------
+function stackPanel(p, n) { const l = p.layers[n]; return `<p class="kicker">Layer ${String(n + 1).padStart(2, '0')} · ${l.owner === 'Mine' ? 'Built by me' : l.owner === 'Team' ? 'Built by teammates' : 'Shared with the team'}</p><h3>${esc(l.name)}</h3><p>${esc(l.text)}</p>${tags(l.tags)}`; }
+function stackHTML(p) {
+  if (!p.layers?.length) return '';
+  return `<section class="stack reveal" aria-labelledby="stack-h">
+    <div class="stack__head"><h2 id="stack-h">How it's built</h2><p class="stack__hint">${p.layers.length}-layer stack · click a layer to inspect</p></div>
+    <div class="stack__body">
+      <ul class="stack__list" role="tablist" aria-label="Layers">${p.layers.map((l, n) => `<li><button type="button" class="stack__tab" role="tab" id="stack-t${n}" aria-controls="stack-panel" aria-selected="${n === 0}" tabindex="${n ? -1 : 0}" data-n="${n}"><span>L${n + 1}</span>${esc(l.name)}<em class="${l.owner === 'Mine' ? 'is-mine' : ''}">${esc(l.owner)}</em></button></li>`).join('')}</ul>
+      <div class="stack__panel" id="stack-panel" role="tabpanel" aria-labelledby="stack-t0" tabindex="0">${stackPanel(p, 0)}</div>
+    </div>
+  </section>`;
+}
+function mountStack(p) {
+  const panel = $('#stack-panel'); if (!panel) return;
+  const tabs = $$('.stack__tab');
+  const pick = (n, focus) => {
+    tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === n); t.tabIndex = k === n ? 0 : -1; });
+    panel.setAttribute('aria-labelledby', `stack-t${n}`);
+    panel.innerHTML = stackPanel(p, n);
+    panel.classList.remove('is-swap'); void panel.offsetWidth; panel.classList.add('is-swap');
+    if (focus) tabs[n].focus();
+  };
+  tabs.forEach((t, n) => {
+    t.addEventListener('click', () => pick(n));
+    t.addEventListener('keydown', (e) => {
+      const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (d) { e.preventDefault(); pick((n + d + tabs.length) % tabs.length, true); }
+      if (e.key === 'Home') { e.preventDefault(); pick(0, true); }
+      if (e.key === 'End') { e.preventDefault(); pick(tabs.length - 1, true); }
+    });
+  });
+}
 
 // ---------- Live preview (old sites shown right inside the portfolio) ----------
 // A project with `preview: { versions: [{label, url}], phone: true }` gets an embedded, click-to-load

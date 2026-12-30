@@ -43,6 +43,14 @@ const PROJECTS = [
       "<strong>Offline-first sync:</strong> a read and write cache using the outbox pattern, so attendance taken with no signal syncs safely once the device is back online.",
       "<strong>Deployment:</strong> I configured and deployed the full stack to an Alibaba Cloud ECS VM, with Nginx as the reverse proxy and PM2 managing the processes."
     ],
+    layers: [
+      { name: "Staff dashboard & mobile app", owner: "Shared", tags: ["React", "Vite"], text: "Admins and staff run trips from a desktop dashboard, and on-ground staff carry a phone app. I built the InsightMetrics admin dashboard: live KPIs, delegate management, the reverse-headcount Missing list, rooms, checkpoint history and analytics. Teammates built the other screens." },
+      { name: "Check-in: QR code & face scan", owner: "Team", tags: ["QR", "On-device face recognition"], text: "Delegates are checked in by scanning a QR code or by face recognition that runs on the device. My teammates built this layer. My attendance logic records every check-in it produces." },
+      { name: "Auth & permissions", owner: "Mine", tags: ["JWT", "25 permission keys", "Role templates"], text: "Signed JWT sessions with one active session per account. A 25-key permission system with named role templates decides what each staff level can see and do. Screens are gated on the front end, every route checks the same keys on the server, and a session check every 15 seconds logs a user out if their permissions change." },
+      { name: "Offline-first sync", owner: "Mine", tags: ["Outbox pattern", "Local cache"], text: "Trips often have no signal. Reads are cached, and every write goes into an outbox with its own event ID. When the device comes back online the outbox replays in order, so no check-in is lost or counted twice." },
+      { name: "API & checkpoint logic", owner: "Shared", tags: ["Node.js", "Express"], text: "An Express API serves every feature, with permission checks on each route. I wrote the checkpoint schedulers: attendance is tracked per stop, everyone who boarded is reset for a re-scan at the next stop, and anyone not scanned by that stop's cutoff is marked Late automatically." },
+      { name: "Data & deployment", owner: "Shared", tags: ["PostgreSQL (Neon)", "Alibaba Cloud ECS", "Nginx", "PM2"], text: "Trip and attendance data lives in PostgreSQL on Neon. I deployed the full stack to an Alibaba Cloud ECS virtual machine, with Nginx as the reverse proxy and PM2 keeping the Node processes running." }
+    ],
     learned: "This was my first time owning the auth and permissions layer that every teammate's feature depends on. It taught me to design for other developers as well as end users, and to keep the team's Git history honest about who built what.",
     gallery: [
       { src: "images/projects/mustergo/01.jpg", caption: "Admin dashboard: live KPIs, coach status and history" },
