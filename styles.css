@@ -952,3 +952,9 @@ a.footer__btn:hover > .arr { transform: translateY(-3px); }
 @media (min-width: 900px) {
   .nav.is-scrolled .nav__brand > span:not(.nav__logo) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
+/* scrolled dock: shrink to its content so there is no empty gap after the badge */
+@media (min-width: 900px) {
+  .nav.is-scrolled .nav__inner { width: fit-content; max-width: calc(100% - 2.5rem); gap: 1.1rem; padding: 0 .55rem; }
+  .nav.is-scrolled .nav__links { margin-left: .4rem; gap: .5rem; }
+  .nav.is-scrolled .theme-btn { margin-left: 0; }
+}
