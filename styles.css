@@ -948,3 +948,7 @@ a.footer__btn:hover > .arr { transform: translateY(-3px); }
   .footer__inner { flex-direction: column; align-items: flex-start; }
   .footer__acts { width: 100%; } .footer .footer__btn { flex: 1; justify-content: center; }
 }
+/* scrolled dock: show only the JQ badge (name stays for screen readers) */
+@media (min-width: 900px) {
+  .nav.is-scrolled .nav__brand > span:not(.nav__logo) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
