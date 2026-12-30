@@ -960,3 +960,7 @@ a.footer__btn:hover > .arr { transform: translateY(-3px); }
 }
 /* text highlight: red, so it shows up on yellow, teal and blue cards too */
 ::selection { background: #d62f3a; color: #fff; }
+/* project stat cards: pink / lavender / mint */
+.d-stats div:nth-child(3n+1) { background: #ffa8b8; }
+.d-stats div:nth-child(3n+2) { background: #c3b4ff; }
+.d-stats div:nth-child(3n+3) { background: #93e6c4; }
