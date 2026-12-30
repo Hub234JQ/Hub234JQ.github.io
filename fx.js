@@ -110,17 +110,17 @@
     const r = target.getBoundingClientRect();
     if (r.width < 4 || r.height < 4) return;
     const x = r.left + scrollX, y = r.top + scrollY;
-    await move(ag, x - 4, y - 4, opts.fast ? 260 : 420);
+    await move(ag, x - 4, y - 4, opts.fast ? 320 : 620);
     const box = document.createElement('div');
     box.className = 'sw-box'; box.style.cssText = `left:${x}px;top:${y}px;--c:${ag.c}`;
     box.innerHTML = `<i></i><i></i><i></i><i></i><b>${Math.round(r.width)} × ${Math.round(r.height)}</b>`;
     layer.appendChild(box);
     requestAnimationFrame(() => { box.style.width = r.width + 'px'; box.style.height = r.height + 'px'; });
     ag.el.classList.add('is-drag');
-    await move(ag, x + r.width - 6, y + r.height - 6, opts.fast ? 300 : 380);
+    await move(ag, x + r.width - 6, y + r.height - 6, opts.fast ? 380 : 560);
     ag.el.classList.remove('is-drag');
     target.classList.remove('sw-wait'); target.classList.add('sw-in');
-    setTimeout(() => box.classList.add('is-done'), opts.fast ? 250 : 420);
+    setTimeout(() => box.classList.add('is-done'), opts.fast ? 500 : 700);
     setTimeout(() => box.remove(), 1400);
   }
 
