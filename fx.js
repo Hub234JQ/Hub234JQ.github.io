@@ -13,12 +13,11 @@
   const isHome = !!$('.hero#top');
 
   // ---------- 2. Dock nav status ----------
-  const navInner = $('.nav__inner');
-  if (navInner && !$('.nav__status')) {
-    const s = document.createElement('a');
-    s.className = 'nav__status'; s.href = (isHome ? '' : 'index.html') + '#contact';
-    s.innerHTML = '<span class="nav__pulse" aria-hidden="true"></span>Open to internships';
-    navInner.insertBefore(s, $('.theme-btn', navInner));
+  // merged into the Contact button: one pill "■ Contact · Open to internships"
+  const cta = $('.nav__links a.btn');
+  if (cta && !cta.classList.contains('nav__cta')) {
+    cta.classList.add('nav__cta');
+    cta.innerHTML = '<span class="nav__pulse" aria-hidden="true"></span>Contact<span class="nav__cta-note"> · Open to internships</span>';
   }
 
   // ---------- 4. HUD section labels ----------

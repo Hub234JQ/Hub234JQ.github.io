@@ -916,3 +916,12 @@ a:hover > .arr { transform: translateX(4px); }
 /* hide the page's side scrollbar (the striped progress bar at the top shows position) */
 html { scrollbar-width: none; }
 html::-webkit-scrollbar { display: none; }
+/* Contact + "open to internships" merged into one nav button */
+.nav__status { display: none !important; }
+.nav__brand { white-space: nowrap; flex: none; }
+.nav__links a.nav__cta, .nav__links a.nav__cta.is-active { display: inline-flex; align-items: center; gap: .5rem; background: var(--g); color: #1b1a2e; border: 3px solid var(--line); white-space: nowrap; }
+.nav__links a.nav__cta:hover { background: var(--y); color: #1b1a2e; }
+.nav__cta .nav__pulse { width: 8px; height: 8px; }
+.nav__cta-note { font: 400 .5rem var(--font-pixel); }
+@media (max-width: 1099px) and (min-width: 721px) { .nav__cta-note { display: none; } }
+@media (min-width: 900px) and (max-width: 1099px) { .nav.is-scrolled .nav__links { gap: .6rem; } .nav__links { gap: 1rem; } }
