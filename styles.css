@@ -958,3 +958,5 @@ a.footer__btn:hover > .arr { transform: translateY(-3px); }
   .nav.is-scrolled .nav__links { margin-left: .4rem; gap: .5rem; }
   .nav.is-scrolled .theme-btn { margin-left: 0; }
 }
+/* text highlight: red, so it shows up on yellow, teal and blue cards too */
+::selection { background: #d62f3a; color: #fff; }
