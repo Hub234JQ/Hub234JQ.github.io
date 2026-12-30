@@ -913,7 +913,7 @@ a:hover > .arr { transform: translateX(4px); }
 @media (max-width: 480px) { .hud__i { display: none; } .kicker { font-size: .56rem; } }
 .back { padding: .7rem 0; margin-bottom: 1.3rem; }
 .hero__demos a { display: inline-block; padding: .6rem .2rem; margin: -.6rem -.2rem; }
-/* hide the page's side scrollbar (the striped progress bar at the top shows position) */
+/* hide the page side scrollbar */
 html { scrollbar-width: none; }
 html::-webkit-scrollbar { display: none; }
 /* Contact + "open to internships" merged into one nav button */
@@ -925,3 +925,4 @@ html::-webkit-scrollbar { display: none; }
 .nav__cta-note { font: 400 .5rem var(--font-pixel); }
 @media (max-width: 1099px) and (min-width: 721px) { .nav__cta-note { display: none; } }
 @media (min-width: 900px) and (max-width: 1099px) { .nav.is-scrolled .nav__links { gap: .6rem; } .nav__links { gap: 1rem; } }
+.scroll-progress { display: none !important; }
