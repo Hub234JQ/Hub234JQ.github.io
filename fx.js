@@ -195,12 +195,27 @@
     heads.forEach((h) => io.observe(h));
   }
 
-  // Footer: replay the build
+  // Footer: arcade "end screen" — sign-off, quick links, replay + back-to-top buttons
   const foot = $('.footer__inner');
-  if (isHome && foot && !reduce) {
-    const b = document.createElement('a');
-    b.href = '?build=1#top'; b.className = 'footer__replay'; b.textContent = '↻ Replay the build';
-    foot.insertBefore(b, foot.lastElementChild);
+  if (foot && !foot.dataset.fx) {
+    foot.dataset.fx = '1';
+    const copy = foot.querySelector('p'), top = foot.querySelector('a[href$="#top"]');
+    const left = document.createElement('div'); left.className = 'footer__sign';
+    left.innerHTML = '<span class="footer__logo" aria-hidden="true">JQ</span><div><p class="footer__thanks">Thanks for playing ★</p></div>';
+    if (copy) left.lastElementChild.appendChild(copy);
+    const links = document.createElement('ul'); links.className = 'footer__links';
+    links.innerHTML = '<li><a href="https://github.com/Hub234JQ" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://www.linkedin.com/in/jun-qi-kok-928b70263/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="mailto:kokjunqi@gmail.com">Email</a></li>';
+    const acts = document.createElement('div'); acts.className = 'footer__acts';
+    if (isHome && !reduce) {
+      const b = document.createElement('a');
+      b.href = '?build=1#top'; b.className = 'footer__btn footer__replay'; b.innerHTML = '<span aria-hidden="true">↻</span> Replay intro';
+      acts.appendChild(b);
+    }
+    if (top) { top.className = 'footer__btn footer__btn--top'; top.innerHTML = 'Back to top <span class="arr" aria-hidden="true">↑</span>'; acts.appendChild(top); }
+    foot.replaceChildren(left, links, acts);
+    // the floating ↑ button would sit on top of the footer: hide it while the footer is visible
+    const toTop = $('.to-top');
+    if (toTop && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => toTop.classList.toggle('is-footer', e.isIntersecting)).observe(foot.closest('footer'));
   }
 
   if (isHome && !reduce && params.get('build') !== 'off') {
