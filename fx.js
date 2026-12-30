@@ -33,7 +33,7 @@
 
   // ---------- 3. Aurora canvas ----------
   const hero = $('.hero#top');
-  if (hero) {
+  if (hero && hero.dataset.aurora === 'on') { // off in the arcade design
     const cv = document.createElement('canvas');
     cv.className = 'aurora'; cv.setAttribute('aria-hidden', 'true');
     hero.prepend(cv);
